@@ -2,7 +2,7 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | erp | catalog | 4 · Crecimiento y analítica | CAT-03 |
+| 🔵 UI lista | erp | catalog | 4 · Crecimiento y analítica | CAT-03 |
 
 ## Objetivo
 
@@ -10,21 +10,23 @@ Revisar, corregir y aprobar el borrador extraído del PDF para guardarlo de una 
 
 ## Rutas y pantallas
 
-- `/catalog/import` → `CatalogImportView` (paso 2: revisar)
+- `/catalog/import` → `CatalogImportView` (paso 3: revisar; paso 4: listo)
 
 ## Criterios de aceptación
 
-- [ ] Tabla editable: nombre, descripción, precio, categoría; eliminar filas
-- [ ] Asignar a categorías existentes o crear nuevas
-- [ ] Resaltar filas inválidas (sin precio, duplicadas) antes de confirmar
-- [ ] Confirmación guarda todo en lote y muestra el resumen
+- [x] Lista editable agrupada por categoría (tarjetas en lugar de tabla, para que funcione a 360 px): nombre, descripción, precio y categoría; eliminar platos y categorías (con confirmación si tienen platos); agregar platos y categorías
+- [x] Asignar cada categoría del PDF a una existente ("Agregar a «Entradas»") o crearla como nueva; se preselecciona la existente cuando el nombre coincide
+- [x] Resaltar filas inválidas antes de confirmar. Bloquean: sin nombre, sin precio, precio mayor a S/ 9,999.99, nombre o descripción demasiado largos y categoría nueva sin nombre. Solo avisan: plato repetido en el PDF o ya existente en la carta. Filtro "Ver solo los por revisar"
+- [x] Confirmación en lote con estado "Guardando…" y resumen ("Agregamos 10 platos en 4 categorías…"). Por ahora el guardado se simula
 
 ## Cómo
 
-- `core/catalog/domain`: `validateDraftMenu`.
+- `core/catalog/domain/menuImport.ts`: `validateMenuDraft` (devuelve códigos; la UI los traduce en `menuImportMessages.ts`), `isDishIssueBlocking`, `toMenuImportCommand` (arma el cuerpo de `POST /catalog/import/confirm`) y `summarizeMenuImport`.
+- Pantalla en `apps/erp/src/modules/catalog/presentation/catalog-import/`: `useMenuImport` maneja los pasos (`upload → analyzing → review → done`) y la edición del borrador; sections `MenuUploadSection`, `MenuAnalyzingSection`, `MenuReviewSection`, `MenuReviewActionsSection` y `MenuImportDoneSection`; components `DraftCategoryCard` y `DraftDishRow`.
+- El precio se escribe como en el formulario del plato (`12`, `12.5` o `12,50`) y se valida con `dishPriceSchema` al salir del campo.
 
 ## Contrato API (propuesto, acordar con backend)
 
 | Método | Ruta | Uso |
 |---|---|---|
-| POST | `/catalog/import/confirm` | Guarda los platos aprobados en lote |
+| POST | `/catalog/import/confirm` | Guarda los platos aprobados en lote. Cuerpo: `MenuImportCommand` = `{ categories: [{ existingCategoryId \| null, name, dishes: [{ name, description \| null, priceCents }] }] }` |

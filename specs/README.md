@@ -2,7 +2,7 @@
 
 Fuente única del **estado del proyecto**. Al iniciar una sesión, leer este archivo y luego solo el spec de la tarea a trabajar.
 
-Progreso: **2 hechas**, **4 con UI lista**, **2 en esqueleto**, **27 pendientes** de 35.
+Progreso: **2 hechas**, **6 con UI lista**, **2 en esqueleto**, **25 pendientes** de 35.
 
 Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente
 
@@ -78,8 +78,8 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | Código | Tarea | Apps | Estado | Depende de |
 |---|---|---|---|---|
 | [REST-05](REST-05-metrics/spec.md) | Resumen de métricas básicas | erp | ⬜ Pendiente | FND-04 |
-| [CAT-03](CAT-03-pdf-extractor/spec.md) | Extractor de cartas en PDF | erp | ⬜ Pendiente | CAT-01 |
-| [CAT-04](CAT-04-bulk-confirm/spec.md) | Confirmación masiva de carta | erp | ⬜ Pendiente | CAT-03 |
+| [CAT-03](CAT-03-pdf-extractor/spec.md) | Extractor de cartas en PDF | erp | 🔵 UI lista | CAT-01 |
+| [CAT-04](CAT-04-bulk-confirm/spec.md) | Confirmación masiva de carta | erp | 🔵 UI lista | CAT-03 |
 | [CAT-05](CAT-05-campaigns/spec.md) | Publicación de eventos y campañas | erp | ⬜ Pendiente | CAT-01, REST-02 |
 | [ADM-04](ADM-04-conversions/spec.md) | Auditoría de conversiones | admin | ⬜ Pendiente | ADM-01 |
 | [ADM-05](ADM-05-audit-log/spec.md) | Registro de actividad del sistema | admin | ⬜ Pendiente | ADM-01 |

@@ -35,7 +35,7 @@ export const categoryNameSchema = z
   .min(2, 'Debe tener al menos 2 caracteres')
   .max(CATEGORY_NAME_MAX_LENGTH, `Máximo ${CATEGORY_NAME_MAX_LENGTH} caracteres`)
 
-function normalizeForSearch(text: string): string {
+export function normalizeForSearch(text: string): string {
   return text
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Plus } from 'lucide-react'
+import { FileUp, Plus } from 'lucide-react'
 import { Button } from '@mitay/ui/atoms/button'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import type { CatalogController } from '@/modules/catalog/presentation/catalog/hooks/useCatalog'
@@ -35,12 +35,20 @@ export function CatalogBody({ catalog, onManageCategories }: CatalogBodyProps) {
             <Skeleton className="h-5 w-48" />
           )}
         </div>
-        <Button asChild animated>
-          <Link href="/catalog/dishes/new">
-            <Plus aria-hidden />
-            Nuevo plato
-          </Link>
-        </Button>
+        <div className="flex w-full gap-3 sm:w-auto">
+          <Button asChild variant="outline" color="neutral" className="flex-1 sm:flex-none">
+            <Link href="/catalog/import">
+              <FileUp aria-hidden />
+              Subir carta
+            </Link>
+          </Button>
+          <Button asChild animated className="flex-1 sm:flex-none">
+            <Link href="/catalog/dishes/new">
+              <Plus aria-hidden />
+              Nuevo plato
+            </Link>
+          </Button>
+        </div>
       </header>
       {catalog && <SoldOutNoticeSection soldOutCount={catalog.soldOutCount} onReactivateAll={catalog.reactivateAllDishes} />}
       <CatalogToolbarSection catalog={catalog} onManageCategories={onManageCategories} />
