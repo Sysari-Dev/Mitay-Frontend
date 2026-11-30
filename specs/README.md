@@ -2,7 +2,7 @@
 
 Fuente única del **estado del proyecto**. Al iniciar una sesión, leer este archivo y luego solo el spec de la tarea a trabajar.
 
-Progreso: **2 hechas**, **7 con UI lista**, **2 en esqueleto**, **23 pendientes** y **1 fuera del MVP** de 35.
+Progreso: **2 hechas**, **8 con UI lista**, **3 en esqueleto o en progreso**, **21 pendientes** y **1 fuera del MVP** de 35.
 
 Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente · ⛔ Fuera del MVP (decisión registrada en su spec)
 
@@ -44,7 +44,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | [AUTH-01](AUTH-01-login-register/spec.md) | Registro e inicio de sesión | erp, admin | ⬜ Pendiente | FND-03, FND-05, AUTH-03 |
 | [AUTH-02](AUTH-02-google-login/spec.md) | Autenticación con Google | erp | ⬜ Pendiente | AUTH-01 |
 | [AUTH-03](AUTH-03-sessions/spec.md) | Gestión de sesiones y roles | erp, admin | ⬜ Pendiente | FND-05 |
-| [AUTH-04](AUTH-04-password-management/spec.md) | Gestión de contraseñas | erp, admin | ⬜ Pendiente | AUTH-01 |
+| [AUTH-04](AUTH-04-password-management/spec.md) | Gestión de contraseñas y Mi cuenta | erp, admin | 🟡 Mi cuenta lista; falta recuperación | AUTH-01 |
 | [WEB-01](WEB-01-landing/spec.md) | Landing principal | web | 🟡 Esqueleto | FND-03 |
 | [WEB-02](WEB-02-for-restaurants/spec.md) | Página para restaurantes (captación B2B) | web | ⬜ Pendiente | FND-03 |
 | [WEB-04](WEB-04-technical-seo/spec.md) | SEO técnico | web | ⬜ Pendiente | WEB-01 |
@@ -77,7 +77,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 
 | Código | Tarea | Apps | Estado | Depende de |
 |---|---|---|---|---|
-| [REST-05](REST-05-metrics/spec.md) | Inicio: pedidos iniciados por día (30 días) | erp | ⬜ Pendiente | FND-04 |
+| [REST-05](REST-05-metrics/spec.md) | Inicio: pedidos iniciados por día (30 días) | erp | 🔵 UI lista | FND-04 |
 | [CAT-03](CAT-03-pdf-extractor/spec.md) | Extractor de cartas en PDF | erp | 🔵 UI lista | CAT-01 |
 | [CAT-04](CAT-04-bulk-confirm/spec.md) | Confirmación masiva de carta | erp | 🔵 UI lista | CAT-03 |
 | [CAT-05](CAT-05-campaigns/spec.md) | Publicación de eventos y campañas | erp | 🔵 UI lista | CAT-01, REST-02 |
@@ -93,7 +93,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | 2026-11-30 | Planes Free y Plus | Free: eventos limitados y 30 días de métricas. Plus: sin límites en eventos, paneles y analítica. Ver [ADM-03](ADM-03-plans-banners/spec.md) |
 | 2026-11-30 | Sin datos personales del cliente fuera de WhatsApp | El ERP no muestra nombre, teléfono ni ubicación; el admin usa ID anónimo y distrito. Ver [ADM-04](ADM-04-conversions/spec.md) |
 
-**Siguiente tarea sugerida:** [REST-05](REST-05-metrics/spec.md), maquetar Inicio con el gráfico de pedidos iniciados de los últimos 30 días.
+**Siguiente tarea sugerida:** completar el maquetado del ERP (FND-08): acceso (`/login`, `/register`, recuperar contraseña) y onboarding.
 
 ## Decisiones pendientes con backend
 

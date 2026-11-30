@@ -24,7 +24,7 @@ Que un restaurante cree su cuenta e ingrese al ERP con correo y contraseña, y q
 
 ## Cómo
 
-- `core/identity/domain`: `isStrongPassword`, tipos `Role` (`client`, `restaurant`, `admin`), `Credentials`.
+- `core/identity/domain`: `isStrongPassword` y `getPasswordChecks` (ya existen, creados en AUTH-04 · Mi cuenta), tipos `Role` (`client`, `restaurant`, `admin`), `Credentials`.
 - `core/identity/application`: `login`, `register` + puerto `AuthRepository`.
 - UI: `LoginForm`, `RegisterForm` en `presentation/login/sections` y `presentation/register/sections`.
 

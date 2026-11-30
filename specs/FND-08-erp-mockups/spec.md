@@ -77,6 +77,8 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 - [x] Bloque 9 · Vista grilla (por defecto) o lista en Mi carta y en la revisión de Subir carta (`ViewModeToggle` + `useViewMode` en `catalog/presentation/shared`); preferencia en cookie leída en el servidor para evitar el parpadeo.
 - [x] Bloque 10 · Campañas (`/campaigns`, `/campaigns/new`, `/campaigns/[id]`): grilla con filtros por estado, formulario con atajos de fechas y vista previa, duplicar/repetir, finalizar ahora. Nuevos: módulo `core/campaigns`, `shared-kernel/calendarDate`, `FilterChip` compartido en la app (ver [CAT-05](../CAT-05-campaigns/spec.md)).
 - [x] Retirada la pantalla "Pedidos" (`/orders`) y su ítem del menú: el resumen de pedidos iniciados va en Inicio ([REST-05](../REST-05-metrics/spec.md)); ver la decisión en [NOT-01](../NOT-01-live-orders/spec.md).
+- [x] Bloque 11 · Mi cuenta (`/account`): datos de la cuenta, cambio de contraseña con requisitos en vivo, aviso para cuentas Google, plan Free, cerrar sesión (aquí y en todos los dispositivos) y eliminar cuenta con confirmación escrita. Nuevos: módulo `core/identity` y `shared-kernel/plan` (ver [AUTH-04](../AUTH-04-password-management/spec.md)).
+- [x] Bloque 12 · Inicio (`/`): saludo con estado del local, gráfico de pedidos iniciados de los últimos 30 días (barras CSS) y accesos a Mi carta y Campañas. Nuevos: módulo `core/analytics` y `readRequestTime` en `apps/erp/src/shared/server` (ver [REST-05](../REST-05-metrics/spec.md)).
 - [ ] Pendiente para alta fidelidad: `sheet` de FND-03 para el menú móvil.
 
 ## Fuera de alcance

@@ -8,7 +8,9 @@
     "./shared-kernel": "./src/shared-kernel/index.ts",
     "./restaurant": "./src/restaurant/index.ts",
     "./catalog": "./src/catalog/index.ts",
-    "./campaigns": "./src/campaigns/index.ts"
+    "./campaigns": "./src/campaigns/index.ts",
+    "./identity": "./src/identity/index.ts",
+    "./analytics": "./src/analytics/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

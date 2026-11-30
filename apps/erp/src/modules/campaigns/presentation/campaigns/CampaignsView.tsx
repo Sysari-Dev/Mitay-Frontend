@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
 import { CampaignsBody } from '@/modules/campaigns/presentation/campaigns/CampaignsBody'
 import { CampaignsContent } from '@/modules/campaigns/presentation/campaigns/CampaignsContent'
-import { readToday } from '@/modules/campaigns/presentation/shared/readToday'
+import { readRequestTime } from '@/shared/server/readRequestTime'
 
 async function CampaignsContentForToday() {
-  const today = await readToday()
+  const { today } = await readRequestTime()
   return <CampaignsContent today={today} />
 }
 

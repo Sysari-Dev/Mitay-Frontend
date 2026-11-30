@@ -4,10 +4,10 @@ import { ArrowLeft } from 'lucide-react'
 import { Button } from '@mitay/ui/atoms/button'
 import { CampaignFormBody } from '@/modules/campaigns/presentation/campaign-form/CampaignFormBody'
 import { CampaignFormContent, type CampaignFormMode } from '@/modules/campaigns/presentation/campaign-form/CampaignFormContent'
-import { readToday } from '@/modules/campaigns/presentation/shared/readToday'
+import { readRequestTime } from '@/shared/server/readRequestTime'
 
 async function CampaignFormContentForToday({ mode }: { mode: CampaignFormMode }) {
-  const today = await readToday()
+  const { today } = await readRequestTime()
   return <CampaignFormContent mode={mode} today={today} />
 }
 

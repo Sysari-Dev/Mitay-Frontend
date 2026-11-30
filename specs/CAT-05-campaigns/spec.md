@@ -28,7 +28,7 @@ Anunciar promociones o eventos temporales (Halloween, aniversario) con imagen y 
 
 - Módulo propio `core/campaigns` (según la [guía de arquitectura](../../docs/guides/architecture.md#4-módulos), no `core/catalog`): `getCampaignStatus`, `getCampaignTiming`, `isCampaignVisibleToPublic`, `sortCampaigns` (activas por fin más próximo, luego programadas, luego vencidas más recientes), `filterCampaignsByStatus`, `countCampaignsByStatus`, `endCampaignNow`, `getCampaignDatePresets`, `createCampaignFormSchema(today)` y `validateCampaignImage`.
 - Fechas como `DateKey` (`YYYY-MM-DD`) con helpers en `shared-kernel/calendarDate` (`toDateKey` en hora de Perú, `addDays`, `daysBetween`, `dayOfWeek`).
-- "Hoy" se calcula en el servidor (`readToday`: `connection()` + `toDateKey(new Date())`) dentro del `<Suspense>` de cada View, como exige Cache Components, y se pasa a los componentes cliente. Así no hay desajustes de hidratación.
+- "Hoy" se calcula en el servidor (`readRequestTime` en `apps/erp/src/shared/server`: `connection()` + `toDateKey(new Date())`) dentro del `<Suspense>` de cada View, como exige Cache Components, y se pasa a los componentes cliente. Así no hay desajustes de hidratación.
 - `ImageDropzone` de `@mitay/ui` admite `aspect="banner"` (3:1).
 - `FilterChip` sube a `apps/erp/src/shared/components` (lo usan `catalog` y `campaigns`).
 - Los datos de ejemplo se generan relativos a hoy (`buildCampaignsFixture`) para que siempre haya campañas activas, programadas y vencidas; no tienen imagen (se muestra un marcador).
