@@ -57,6 +57,23 @@ Inspirada en la cocina peruana. El coral despierta el apetito sin ser el naranja
 - `destructive` es un carmesí más oscuro que `primary`: un error nunca parece un CTA.
 - Antes de basar a MITAY en un color, revisar que no se parezca a un cliente de Sysari.
 
+### Logo
+
+Un bowl de sopa con la "M" de MITAY y una sonrisa, sobre fondo Rocoto (`#E84E34`). Fuente oficial en `packages/ui/src/assets/brand/`:
+
+| Archivo | Versión | Cuándo usarla |
+|---|---|---|
+| `mitay-logo-xl.svg` | Detallada: sombra del bowl y borde interior | 128 px o más: tiendas de apps, landing, redes, documentos |
+| `mitay-logo-md.svg` | Plana, sin sombras | 48 a 128 px: `apple-icon`, tarjetas, avatares |
+| `mitay-logo-sm.svg` | Simplificada, trazos más gruesos | Menos de 48 px: favicon, menú lateral (`AppBrand`) |
+| `logo-mitay.jpeg` | Original en mapa de bits (2048 px) | Solo como referencia; no usar en la interfaz |
+
+- En código, usar el componente `Logo` de `@mitay/ui/atoms/logo` (`variant="sm" | "md" | "xl"`), nunca un `<img>` del archivo. `AppBrand` ya lo incluye.
+- Los colores del logo son fijos (activo de marca) y no cambian con el tema oscuro.
+- Íconos de cada app (Next): `src/app/favicon.ico` (sm, 16/32/48 px) y `src/app/icon.svg` (sm), ambos con esquinas redondeadas al 22 % (`rx="450"` sobre 2048) y fondo transparente alrededor; `src/app/apple-icon.png` (md, 180 px) va cuadrado porque iOS lo redondea. Si cambia el logo, regenerarlos en las tres apps.
+- Dentro de la interfaz, el contenedor del logo usa la misma proporción: `rounded-sm` en `size-9` (`AppBrand`).
+- No deformar, rotar, recolorear ni agregar efectos. Los archivos de `assets/brand` se mantienen cuadrados: cada uso decide su redondeo.
+
 ## 5. Tipografía
 
 | Utilidad | Fuente | Uso |

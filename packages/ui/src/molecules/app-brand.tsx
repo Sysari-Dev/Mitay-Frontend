@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 
+import { Logo } from '@mitay/ui/atoms/logo'
 import { cn } from '@mitay/ui/lib/utils'
 
 type AppBrandProps = {
@@ -21,11 +22,8 @@ function AppBrand({ title, subtitle, href, logo, isTextHiddenOnMobile = false, c
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="bg-primary text-primary-foreground font-heading flex size-9 shrink-0 items-center justify-center rounded-lg text-lg font-extrabold"
-      >
-        {logo ?? title.charAt(0)}
+      <span aria-hidden className="flex size-9 shrink-0 overflow-hidden rounded-sm [&>svg]:size-full">
+        {logo ?? <Logo variant="sm" />}
       </span>
       <span
         className={cn(
