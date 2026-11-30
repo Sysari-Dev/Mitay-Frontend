@@ -6,20 +6,28 @@ import { Button } from '@mitay/ui/atoms/button'
 import type { SelectOption } from '@mitay/ui/atoms/select'
 import { cn } from '@mitay/ui/lib/utils'
 import { DraftCategoryCard } from '@/modules/catalog/presentation/catalog-import/components/DraftCategoryCard'
+import { DraftDishDialog } from '@/modules/catalog/presentation/catalog-import/components/DraftDishDialog'
 import type { MenuImportController } from '@/modules/catalog/presentation/catalog-import/hooks/useMenuImport'
+import { ViewModeToggle } from '@/modules/catalog/presentation/shared/components/ViewModeToggle'
+import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
 type MenuReviewSectionProps = {
   fileName: string
   menuImport: MenuImportController
+  viewMode: ViewMode
+  onViewModeChange: (mode: ViewMode) => void
 }
 
 function plural(count: number, singular: string, pluralForm: string) {
   return `${count} ${count === 1 ? singular : pluralForm}`
 }
 
-export function MenuReviewSection({ fileName, menuImport }: MenuReviewSectionProps) {
+export function MenuReviewSection({ fileName, menuImport, viewMode, onViewModeChange }: MenuReviewSectionProps) {
   const { draft, validation, existingCategories } = menuImport
   const [pendingSnapshot, setPendingSnapshot] = useState<ReadonlySet<string> | null>(null)
+  const [editingDishId, setEditingDishId] = useState<string | null>(null)
+  const [dialogTrigger, setDialogTrigger] = useState<HTMLElement | null>(null)
+  const editingDish = draft.dishes.find((dish) => dish.id === editingDishId) ?? null
   const showOnlyPending = pendingSnapshot !== null
   const pendingCount = Object.keys(validation.dishIssues).length
   const categoryOptions: SelectOption[] = draft.categories.map((category) => ({
@@ -38,14 +46,17 @@ export function MenuReviewSection({ fileName, menuImport }: MenuReviewSectionPro
     .filter(({ category, dishes }) => !showOnlyPending || dishes.length > 0 || validation.categoryIssues[category.id])
   return (
     <section aria-labelledby="menu-review-title" className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h2 id="menu-review-title" className="text-lg font-semibold">
-          Revisa lo que encontramos
-        </h2>
-        <p className="text-muted-foreground text-sm">
-          {plural(draft.dishes.length, 'plato', 'platos')} en {plural(draft.categories.length, 'categoría', 'categorías')}{' '}
-          de <span className="text-foreground font-medium break-all">{fileName}</span>. Corrige lo necesario antes de confirmar.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 id="menu-review-title" className="text-lg font-semibold">
+            Revisa lo que encontramos
+          </h2>
+          <p className="text-muted-foreground text-sm">
+            {plural(draft.dishes.length, 'plato', 'platos')} en {plural(draft.categories.length, 'categoría', 'categorías')}{' '}
+            de <span className="text-foreground font-medium break-all">{fileName}</span>. Corrige lo necesario antes de confirmar.
+          </p>
+        </div>
+        <ViewModeToggle value={viewMode} onChange={onViewModeChange} className="self-start sm:self-auto" />
       </div>
       <div
         className={cn(
@@ -91,6 +102,7 @@ export function MenuReviewSection({ fileName, menuImport }: MenuReviewSectionPro
             key={category.id}
             category={category}
             dishes={dishes}
+            viewMode={viewMode}
             existingCategories={existingCategories}
             categoryOptions={categoryOptions}
             categoryIssue={validation.categoryIssues[category.id]}
@@ -99,10 +111,28 @@ export function MenuReviewSection({ fileName, menuImport }: MenuReviewSectionPro
             onCategoryRemove={menuImport.removeCategory}
             onDishChange={menuImport.updateDish}
             onDishRemove={menuImport.removeDish}
-            onDishAdd={menuImport.addDish}
+            onDishAdd={(categoryId) => {
+              const dishId = menuImport.addDish(categoryId)
+              if (viewMode !== 'grid') return
+              setDialogTrigger(document.activeElement instanceof HTMLElement ? document.activeElement : null)
+              setEditingDishId(dishId)
+            }}
+            onDishEdit={(dishId, trigger) => {
+              setDialogTrigger(trigger)
+              setEditingDishId(dishId)
+            }}
           />
         ))}
       </div>
+      <DraftDishDialog
+        dish={editingDish}
+        issues={editingDish ? (validation.dishIssues[editingDish.id] ?? []) : []}
+        categoryOptions={categoryOptions}
+        onChange={menuImport.updateDish}
+        onRemove={menuImport.removeDish}
+        onClose={() => setEditingDishId(null)}
+        returnFocusTo={dialogTrigger}
+      />
       {!showOnlyPending && (
         <Button variant="outline" color="neutral" onClick={menuImport.addCategory} className="self-start">
           <FolderPlus aria-hidden />

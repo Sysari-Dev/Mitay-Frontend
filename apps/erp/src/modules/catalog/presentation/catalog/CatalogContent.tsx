@@ -9,12 +9,15 @@ import { usePreviewState } from '@/shared/hooks/usePreviewState'
 import { CatalogBody } from '@/modules/catalog/presentation/catalog/CatalogBody'
 import { CategoryManagerDialog } from '@/modules/catalog/presentation/catalog/components/CategoryManagerDialog'
 import { useCatalog } from '@/modules/catalog/presentation/catalog/hooks/useCatalog'
+import { useViewMode } from '@/modules/catalog/presentation/shared/hooks/useViewMode'
+import { CATALOG_VIEW_MODE_COOKIE, type ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
-export function CatalogContent() {
+export function CatalogContent({ initialViewMode }: { initialViewMode: ViewMode }) {
   const status = usePreviewState()
   const catalog = useCatalog()
   const [isCategoryManagerOpen, setIsCategoryManagerOpen] = useState(false)
-  if (status === 'loading') return <CatalogBody />
+  const [viewMode, setViewMode] = useViewMode(CATALOG_VIEW_MODE_COOKIE, initialViewMode)
+  if (status === 'loading') return <CatalogBody viewMode={viewMode} />
   if (status === 'error') {
     return (
       <EmptyState
@@ -35,7 +38,12 @@ export function CatalogContent() {
   }
   return (
     <>
-      <CatalogBody catalog={catalog} onManageCategories={() => setIsCategoryManagerOpen(true)} />
+      <CatalogBody
+        catalog={catalog}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+        onManageCategories={() => setIsCategoryManagerOpen(true)}
+      />
       <CategoryManagerDialog open={isCategoryManagerOpen} onOpenChange={setIsCategoryManagerOpen} catalog={catalog} />
     </>
   )

@@ -11,6 +11,8 @@ import { MenuImportDoneSection } from '@/modules/catalog/presentation/catalog-im
 import { MenuReviewActionsSection } from '@/modules/catalog/presentation/catalog-import/sections/MenuReviewActionsSection'
 import { MenuReviewSection } from '@/modules/catalog/presentation/catalog-import/sections/MenuReviewSection'
 import { MenuUploadSection } from '@/modules/catalog/presentation/catalog-import/sections/MenuUploadSection'
+import { useViewMode } from '@/modules/catalog/presentation/shared/hooks/useViewMode'
+import { MENU_IMPORT_VIEW_MODE_COOKIE, type ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
 export function CatalogImportSkeleton() {
   return (
@@ -24,9 +26,10 @@ export function CatalogImportSkeleton() {
   )
 }
 
-export function CatalogImportContent() {
+export function CatalogImportContent({ initialViewMode }: { initialViewMode: ViewMode }) {
   const status = usePreviewState()
   const menuImport = useMenuImport()
+  const [viewMode, setViewMode] = useViewMode(MENU_IMPORT_VIEW_MODE_COOKIE, initialViewMode)
   const { step } = menuImport
   if (status === 'loading') return <CatalogImportSkeleton />
   if (status === 'error') {
@@ -52,7 +55,12 @@ export function CatalogImportContent() {
   if (step.name === 'review') {
     return (
       <div className="flex flex-col gap-6">
-        <MenuReviewSection fileName={step.fileName} menuImport={menuImport} />
+        <MenuReviewSection
+          fileName={step.fileName}
+          menuImport={menuImport}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+        />
         <MenuReviewActionsSection
           dishCount={menuImport.draft.dishes.length}
           errorCount={menuImport.validation.errorCount}

@@ -6,12 +6,15 @@ import { Button } from '@mitay/ui/atoms/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import { EmptyState } from '@mitay/ui/molecules/empty-state'
+import { DishCard } from '@/modules/catalog/presentation/catalog/components/DishCard'
 import { DishRow } from '@/modules/catalog/presentation/catalog/components/DishRow'
 import { DishRowSkeletonList } from '@/modules/catalog/presentation/catalog/components/DishRowSkeletonList'
 import type { CatalogController } from '@/modules/catalog/presentation/catalog/hooks/useCatalog'
+import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
 type DishListSectionProps = {
   catalog?: CatalogController
+  viewMode?: ViewMode
   onManageCategories?: () => void
 }
 
@@ -19,7 +22,7 @@ function formatDishCount(count: number) {
   return count === 1 ? '1 plato' : `${count} platos`
 }
 
-function DishListSkeleton() {
+function DishListSkeleton({ viewMode }: { viewMode: ViewMode }) {
   return (
     <div className="flex flex-col gap-6">
       {[3, 2].map((rows, index) => (
@@ -29,7 +32,24 @@ function DishListSkeleton() {
             <Skeleton className="h-4 w-20" />
           </CardHeader>
           <CardContent>
-            <DishRowSkeletonList rows={rows} />
+            {viewMode === 'grid' ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {Array.from({ length: rows }, (_, cardIndex) => (
+                  <div key={cardIndex} className="border-border overflow-hidden rounded-xl border">
+                    <Skeleton className="aspect-video w-full rounded-none" />
+                    <div className="flex flex-col gap-2 p-3">
+                      <Skeleton className="h-4 w-3/4" />
+                      <div className="flex items-center justify-between">
+                        <Skeleton className="h-4 w-14" />
+                        <Skeleton className="h-6 w-11 rounded-full" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <DishRowSkeletonList rows={rows} />
+            )}
           </CardContent>
         </Card>
       ))}
@@ -37,8 +57,8 @@ function DishListSkeleton() {
   )
 }
 
-export function DishListSection({ catalog, onManageCategories }: DishListSectionProps) {
-  if (!catalog) return <DishListSkeleton />
+export function DishListSection({ catalog, viewMode = 'grid', onManageCategories }: DishListSectionProps) {
+  if (!catalog) return <DishListSkeleton viewMode={viewMode} />
   if (catalog.categories.length === 0) {
     return (
       <EmptyState
@@ -84,7 +104,19 @@ export function DishListSection({ catalog, onManageCategories }: DishListSection
             </div>
           </CardHeader>
           <CardContent>
-            {dishes.length > 0 ? (
+            {dishes.length > 0 && viewMode === 'grid' && (
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {dishes.map((dish) => (
+                  <DishCard
+                    key={dish.id}
+                    dish={dish}
+                    onToggleAvailability={catalog.toggleDishAvailability}
+                    onDelete={catalog.deleteDish}
+                  />
+                ))}
+              </ul>
+            )}
+            {dishes.length > 0 && viewMode === 'list' && (
               <ul className="divide-border flex flex-col divide-y">
                 {dishes.map((dish) => (
                   <DishRow
@@ -95,7 +127,8 @@ export function DishListSection({ catalog, onManageCategories }: DishListSection
                   />
                 ))}
               </ul>
-            ) : (
+            )}
+            {dishes.length === 0 && (
               <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                 Aún no tiene platos.
                 <Button asChild variant="link" size="sm">

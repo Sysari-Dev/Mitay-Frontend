@@ -8,9 +8,13 @@ import { Select } from '@mitay/ui/atoms/select'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import { cn } from '@mitay/ui/lib/utils'
 import type { CatalogController } from '@/modules/catalog/presentation/catalog/hooks/useCatalog'
+import { ViewModeToggle } from '@/modules/catalog/presentation/shared/components/ViewModeToggle'
+import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
 type CatalogToolbarSectionProps = {
   catalog?: CatalogController
+  viewMode?: ViewMode
+  onViewModeChange?: (mode: ViewMode) => void
   onManageCategories?: () => void
 }
 
@@ -33,7 +37,12 @@ function FilterChip({ label, count, isActive, onClick }: { label: string; count:
   )
 }
 
-export function CatalogToolbarSection({ catalog, onManageCategories }: CatalogToolbarSectionProps) {
+export function CatalogToolbarSection({
+  catalog,
+  viewMode = 'grid',
+  onViewModeChange = () => {},
+  onManageCategories,
+}: CatalogToolbarSectionProps) {
   if (!catalog) {
     return (
       <div aria-hidden className="flex flex-col gap-3">
@@ -41,6 +50,7 @@ export function CatalogToolbarSection({ catalog, onManageCategories }: CatalogTo
           <Skeleton className="h-11 flex-1" />
           <Skeleton className="h-11 sm:w-48" />
           <Skeleton className="h-11 sm:w-36" />
+          <Skeleton className="h-11 sm:w-44" />
         </div>
         <div className="flex gap-2">
           {Array.from({ length: 5 }, (_, index) => (
@@ -58,15 +68,18 @@ export function CatalogToolbarSection({ catalog, onManageCategories }: CatalogTo
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Input
-          type="search"
-          aria-label="Buscar platos"
-          placeholder="Buscar por nombre o descripción"
-          value={catalog.filters.query}
-          onChange={(event) => catalog.setQuery(event.target.value)}
-          startAddon={<Search aria-hidden className="size-4" />}
-          className="sm:flex-1"
-        />
+        <div className="flex gap-3 sm:flex-1">
+          <Input
+            type="search"
+            aria-label="Buscar platos"
+            placeholder="Buscar por nombre o descripción"
+            value={catalog.filters.query}
+            onChange={(event) => catalog.setQuery(event.target.value)}
+            startAddon={<Search aria-hidden className="size-4" />}
+            className="min-w-0 flex-1"
+          />
+          <ViewModeToggle value={viewMode} onChange={onViewModeChange} className="sm:hidden" />
+        </div>
         <div className="flex gap-3">
           <Select
             aria-label="Filtrar por estado"
@@ -79,6 +92,7 @@ export function CatalogToolbarSection({ catalog, onManageCategories }: CatalogTo
             <Tags aria-hidden />
             Categorías
           </Button>
+          <ViewModeToggle value={viewMode} onChange={onViewModeChange} className="hidden sm:inline-flex" />
         </div>
       </div>
       <div

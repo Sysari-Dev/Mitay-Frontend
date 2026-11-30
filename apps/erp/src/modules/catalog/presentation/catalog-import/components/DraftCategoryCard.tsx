@@ -10,13 +10,16 @@ import { Input } from '@mitay/ui/atoms/input'
 import { Select, type SelectOption } from '@mitay/ui/atoms/select'
 import { ConfirmDialog } from '@mitay/ui/molecules/confirm-dialog'
 import { DraftDishRow } from '@/modules/catalog/presentation/catalog-import/components/DraftDishRow'
+import { DraftDishTile } from '@/modules/catalog/presentation/catalog-import/components/DraftDishTile'
 import { categoryIssueMessages } from '@/modules/catalog/presentation/catalog-import/menuImportMessages'
+import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
 const NEW_CATEGORY_VALUE = 'new'
 
 type DraftCategoryCardProps = {
   category: MenuDraftCategory
   dishes: readonly MenuDraftDish[]
+  viewMode: ViewMode
   existingCategories: readonly MenuCategory[]
   categoryOptions: SelectOption[]
   categoryIssue: MenuDraftCategoryIssue | undefined
@@ -26,6 +29,7 @@ type DraftCategoryCardProps = {
   onDishChange: (dishId: string, changes: Partial<Omit<MenuDraftDish, 'id'>>) => void
   onDishRemove: (dishId: string) => void
   onDishAdd: (categoryId: string) => void
+  onDishEdit: (dishId: string, trigger: HTMLElement) => void
 }
 
 function formatDishCount(count: number) {
@@ -35,6 +39,7 @@ function formatDishCount(count: number) {
 export function DraftCategoryCard({
   category,
   dishes,
+  viewMode,
   existingCategories,
   categoryOptions,
   categoryIssue,
@@ -44,6 +49,7 @@ export function DraftCategoryCard({
   onDishChange,
   onDishRemove,
   onDishAdd,
+  onDishEdit,
 }: DraftCategoryCardProps) {
   const headingId = useId()
   const issueId = useId()
@@ -108,7 +114,14 @@ export function DraftCategoryCard({
             )}
           </div>
         </header>
-        {dishes.length > 0 && (
+        {dishes.length > 0 && viewMode === 'grid' && (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {dishes.map((dish) => (
+              <DraftDishTile key={dish.id} dish={dish} issues={dishIssues[dish.id] ?? []} onEdit={onDishEdit} />
+            ))}
+          </ul>
+        )}
+        {dishes.length > 0 && viewMode === 'list' && (
           <ul className="flex flex-col gap-3">
             {dishes.map((dish) => (
               <DraftDishRow

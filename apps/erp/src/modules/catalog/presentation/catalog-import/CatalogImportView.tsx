@@ -6,6 +6,13 @@ import {
   CatalogImportContent,
   CatalogImportSkeleton,
 } from '@/modules/catalog/presentation/catalog-import/CatalogImportContent'
+import { readViewModeCookie } from '@/modules/catalog/presentation/shared/readViewModeCookie'
+import { MENU_IMPORT_VIEW_MODE_COOKIE } from '@/modules/catalog/presentation/shared/viewMode'
+
+async function CatalogImportContentWithViewMode() {
+  const initialViewMode = await readViewModeCookie(MENU_IMPORT_VIEW_MODE_COOKIE)
+  return <CatalogImportContent initialViewMode={initialViewMode} />
+}
 
 export function CatalogImportView() {
   return (
@@ -25,7 +32,7 @@ export function CatalogImportView() {
         </div>
       </header>
       <Suspense fallback={<CatalogImportSkeleton />}>
-        <CatalogImportContent />
+        <CatalogImportContentWithViewMode />
       </Suspense>
     </div>
   )

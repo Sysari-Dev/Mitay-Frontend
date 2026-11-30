@@ -1,16 +1,13 @@
 'use client'
 
-import { useId, useState } from 'react'
-import Link from 'next/link'
+import { useId } from 'react'
 import Image from 'next/image'
-import { Ellipsis, Pencil, Trash2, UtensilsCrossed } from 'lucide-react'
+import { UtensilsCrossed } from 'lucide-react'
 import type { Dish } from '@mitay/core/catalog'
-import { Button } from '@mitay/ui/atoms/button'
 import { Switch } from '@mitay/ui/atoms/switch'
 import { cn } from '@mitay/ui/lib/utils'
-import { ConfirmDialog } from '@mitay/ui/molecules/confirm-dialog'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@mitay/ui/organisms/dropdown-menu'
 import { formatPEN } from '@mitay/utils'
+import { DishActionsMenu } from '@/modules/catalog/presentation/catalog/components/DishActionsMenu'
 
 type DishRowProps = {
   dish: Dish
@@ -19,7 +16,6 @@ type DishRowProps = {
 }
 
 export function DishRow({ dish, onToggleAvailability, onDelete }: DishRowProps) {
-  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
   const switchId = useId()
   const price = formatPEN(dish.priceCents)
   return (
@@ -62,36 +58,10 @@ export function DishRow({ dish, onToggleAvailability, onDelete }: DishRowProps) 
                 {dish.isAvailable ? 'Disponible' : 'Agotado'}
               </label>
             </div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" color="neutral" size="icon" aria-label={`Acciones de ${dish.name}`}>
-                  <Ellipsis />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem asChild>
-                  <Link href={`/catalog/dishes/${dish.id}`}>
-                    <Pencil aria-hidden />
-                    Editar plato
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem tone="destructive" onSelect={() => setIsConfirmingDelete(true)}>
-                  <Trash2 aria-hidden />
-                  Eliminar
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <DishActionsMenu dish={dish} onDelete={onDelete} />
           </div>
         </div>
       </div>
-      <ConfirmDialog
-        open={isConfirmingDelete}
-        onOpenChange={setIsConfirmingDelete}
-        title={`¿Eliminar "${dish.name}"?`}
-        description="Dejará de aparecer en tu carta. Si fue un error, podrás crearlo de nuevo."
-        confirmLabel="Eliminar plato"
-        onConfirm={() => onDelete(dish.id)}
-      />
     </li>
   )
 }

@@ -88,11 +88,14 @@ export function useMenuImport() {
       })),
     removeDish: (dishId: string) =>
       setDraft((current) => ({ ...current, dishes: current.dishes.filter((dish) => dish.id !== dishId) })),
-    addDish: (categoryId: string) =>
+    addDish: (categoryId: string) => {
+      const dishId = crypto.randomUUID()
       setDraft((current) => ({
         ...current,
-        dishes: [...current.dishes, { id: crypto.randomUUID(), categoryId, name: '', description: '', priceCents: null }],
-      })),
+        dishes: [...current.dishes, { id: dishId, categoryId, name: '', description: '', priceCents: null }],
+      }))
+      return dishId
+    },
     updateCategory: (categoryId: string, changes: Partial<Omit<MenuDraftCategory, 'id'>>) =>
       setDraft((current) => ({
         ...current,

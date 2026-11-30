@@ -6,9 +6,12 @@ import type { CatalogController } from '@/modules/catalog/presentation/catalog/h
 import { CatalogToolbarSection } from '@/modules/catalog/presentation/catalog/sections/CatalogToolbarSection'
 import { DishListSection } from '@/modules/catalog/presentation/catalog/sections/DishListSection'
 import { SoldOutNoticeSection } from '@/modules/catalog/presentation/catalog/sections/SoldOutNoticeSection'
+import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
 
 type CatalogBodyProps = {
   catalog?: CatalogController
+  viewMode?: ViewMode
+  onViewModeChange?: (mode: ViewMode) => void
   onManageCategories?: () => void
 }
 
@@ -18,7 +21,7 @@ function formatSummary(dishCount: number, categoryCount: number) {
   return `${dishes} en ${categories}`
 }
 
-export function CatalogBody({ catalog, onManageCategories }: CatalogBodyProps) {
+export function CatalogBody({ catalog, viewMode, onViewModeChange, onManageCategories }: CatalogBodyProps) {
   return (
     <div aria-busy={!catalog} className="flex flex-col gap-6">
       {!catalog && (
@@ -51,8 +54,13 @@ export function CatalogBody({ catalog, onManageCategories }: CatalogBodyProps) {
         </div>
       </header>
       {catalog && <SoldOutNoticeSection soldOutCount={catalog.soldOutCount} onReactivateAll={catalog.reactivateAllDishes} />}
-      <CatalogToolbarSection catalog={catalog} onManageCategories={onManageCategories} />
-      <DishListSection catalog={catalog} onManageCategories={onManageCategories} />
+      <CatalogToolbarSection
+        catalog={catalog}
+        viewMode={viewMode}
+        onViewModeChange={onViewModeChange}
+        onManageCategories={onManageCategories}
+      />
+      <DishListSection catalog={catalog} viewMode={viewMode} onManageCategories={onManageCategories} />
     </div>
   )
 }

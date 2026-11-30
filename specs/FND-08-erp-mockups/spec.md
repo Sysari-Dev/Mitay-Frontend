@@ -76,6 +76,7 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 - [x] Bloque 6 · Mi carta (`/catalog`): búsqueda, filtros por estado y categoría, interruptor agotado/disponible, "Reactivar todos", diálogo de categorías (crear, renombrar, ↑↓, eliminar) y confirmaciones. Nuevos en `@mitay/ui`: `Dialog`, `ConfirmDialog`, `DropdownMenu`. Dominio en `@mitay/core/catalog`.
 - [x] Bloque 7 · Formulario del plato (`/catalog/dishes/new` y `/catalog/dishes/[id]`). `FormActionsBar` sube a `apps/erp/src/shared/components` y la previsualización local de imágenes a `apps/erp/src/shared/hooks/useLocalImageField` (los usan `restaurant` y `catalog`).
 - [x] Bloque 8 · Subir carta (`/catalog/import`, botón "Subir carta" en Mi carta): lectura local de PDF digital con `pdfjs-dist` (sin OCR), revisión editable por categoría y confirmación simulada. Nuevo en `@mitay/ui`: `FileDropzone`. Primera carpeta `infrastructure/` en una app, para adaptadores que necesitan el navegador (ver [CAT-03](../CAT-03-pdf-extractor/spec.md)).
+- [x] Bloque 9 · Vista grilla (por defecto) o lista en Mi carta y en la revisión de Subir carta (`ViewModeToggle` + `useViewMode` en `catalog/presentation/shared`); preferencia en cookie leída en el servidor para evitar el parpadeo.
 - [ ] Pendiente para alta fidelidad: contador de pedidos en la navegación (NOT-01) y `sheet` de FND-03 para el menú móvil.
 
 ## Fuera de alcance
