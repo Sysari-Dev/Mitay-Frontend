@@ -15,7 +15,7 @@ type ImageDropzoneProps = {
   onFileAccepted: (file: File) => void
   onRemove: () => void
   validate?: (file: File) => string | null
-  aspect?: 'square' | 'video'
+  aspect?: 'square' | 'video' | 'banner'
   className?: string
 }
 
@@ -49,7 +49,7 @@ function ImageDropzone({
     handleFile(event.dataTransfer.files[0])
   }
 
-  const aspectClassName = aspect === 'square' ? 'aspect-square' : 'aspect-video'
+  const aspectClassName = { square: 'aspect-square', video: 'aspect-video', banner: 'aspect-3/1' }[aspect]
 
   const fileInput = (
     <input

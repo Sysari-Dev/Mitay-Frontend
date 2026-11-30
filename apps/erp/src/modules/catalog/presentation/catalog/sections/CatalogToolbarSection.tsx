@@ -6,7 +6,7 @@ import { Button } from '@mitay/ui/atoms/button'
 import { Input } from '@mitay/ui/atoms/input'
 import { Select } from '@mitay/ui/atoms/select'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
-import { cn } from '@mitay/ui/lib/utils'
+import { FilterChip } from '@/shared/components/FilterChip'
 import type { CatalogController } from '@/modules/catalog/presentation/catalog/hooks/useCatalog'
 import { ViewModeToggle } from '@/modules/catalog/presentation/shared/components/ViewModeToggle'
 import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
@@ -16,25 +16,6 @@ type CatalogToolbarSectionProps = {
   viewMode?: ViewMode
   onViewModeChange?: (mode: ViewMode) => void
   onManageCategories?: () => void
-}
-
-function FilterChip({ label, count, isActive, onClick }: { label: string; count: number; isActive: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={isActive}
-      onClick={onClick}
-      className={cn(
-        'focus-visible:ring-ring inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2',
-        isActive
-          ? 'border-foreground bg-foreground text-background'
-          : 'border-border bg-background text-foreground hover:bg-accent',
-      )}
-    >
-      {label}
-      <span className={cn('tabular-nums', isActive ? 'opacity-70' : 'text-muted-foreground')}>{count}</span>
-    </button>
-  )
 }
 
 export function CatalogToolbarSection({
