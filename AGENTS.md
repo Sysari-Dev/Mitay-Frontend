@@ -52,7 +52,7 @@ MITAY: catálogo hiperlocal de restaurantes (Abancay, Apurímac). El cliente arm
 | App | Dominio | Local | Usuario | Propósito |
 |---|---|---|---|---|
 | `apps/web` | `mitay.sysari.net` | :3000 | Público, Google | Landing, captación B2B, directorio SEO |
-| `apps/erp` | `panel.mitay.sysari.net` | :3001 | Rol `restaurant` | Perfil, horarios, carta, campañas, pedidos, métricas |
+| `apps/erp` | `panel.mitay.sysari.net` | :3001 | Rol `restaurant` | Perfil, horarios, carta, campañas, métricas de pedidos iniciados |
 | `apps/admin` | `admin.mitay.sysari.net` | :3002 | Rol `admin` | Restaurantes, ciudades, planes, banners, auditoría |
 
 Otros repos: backend NestJS (OpenAPI en `:4000/api-json`) y app mobile React Native/Expo (requerimientos ORD).

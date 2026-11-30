@@ -2,36 +2,17 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | erp | orders | 3 · Operación en vivo, administración y directorio | FND-04, AUTH-03 |
+| ⛔ Fuera del MVP | erp | orders | — | — |
 
-## Objetivo
+## Decisión (2026-11-30)
 
-Avisar al instante al restaurante cuando un cliente confirma un pedido en la app, para que lo atienda por WhatsApp.
+Se **retira del MVP** la pantalla `/orders` y el ítem "Pedidos" del menú del ERP. El MVP sirve para medir el impacto de MITAY, no para operar pedidos.
 
-## Rutas y pantallas
+- **Sin alerta en vivo:** el pedido ya le llega al restaurante por WhatsApp; un segundo aviso (toast, sonido, WebSocket) es mucho trabajo para algo redundante. Se descarta el tiempo real ([ADR 0008](../README.md#decisiones-pendientes-con-backend) ya no es necesario).
+- **Sin lista ni detalle de pedidos:** el restaurante atiende en WhatsApp, donde el cliente ya le compartió su nombre, número y ubicación. Repetir esos datos en el ERP no le aporta y expone datos personales sin necesidad (principio de proporcionalidad de la Ley 29733).
+- **Sin estados ni marca "se concretó / no llegó":** pedirle trabajo extra al restaurante en el MVP genera datos a medias.
+- Lo que sí queda: las intenciones de pedido se registran en el backend (ORD-04) y se ven **solo como métricas agregadas** en Inicio ([REST-05](../REST-05-metrics/spec.md)) y en el admin ([ADM-04](../ADM-04-conversions/spec.md)).
 
-- `/orders` → `OrdersView` (lista en vivo e historial)
-- Aviso global en todo el ERP
+## Si se retoma después del MVP
 
-## Criterios de aceptación
-
-- [ ] Toast + sonido + contador en la navegación al llegar una intención de pedido
-- [ ] Notificación del navegador si el usuario dio permiso (pedir permiso con explicación)
-- [ ] Detalle: cliente, platos, total, método de pago, hora y enlace a la ubicación en el mapa
-- [ ] Reconexión automática y aviso si se pierde la conexión
-- [ ] Silenciar sonido desde la topbar
-
-## Cómo
-
-- Decisión pendiente `docs/adr/0008-realtime.md`: WebSocket (Gateway de NestJS) vs SSE.
-
-## Contrato API (propuesto, acordar con backend)
-
-| Método | Ruta | Uso |
-|---|---|---|
-| GET | `/orders?status=&page=` | Historial de intenciones de pedido |
-| WS/SSE | `/orders/stream` | Eventos en vivo del restaurante |
-
-## Fuera de alcance
-
-- Gestión de estados del pedido (el pedido se atiende en WhatsApp).
+Revisar con datos de uso si el restaurante deja el ERP abierto durante el servicio. Solo entonces evaluar: bandeja de intenciones sin datos personales, marca opcional de resultado y avisos en vivo.

@@ -24,5 +24,5 @@ Frontend, backend (NestJS) y mobile (Expo) los hacen personas distintas en repos
 
 ## Pendiente de acordar con backend
 - Refresh token: cookie httpOnly (web) y variante para Expo (AUTH-03).
-- Tiempo real (NOT-01): WebSocket Gateway de NestJS vs SSE.
+- Tiempo real (NOT-01): ya no aplica; NOT-01 quedó fuera del MVP (2026-11-30).
 - Subida de imágenes (REST-02, CAT-05): URLs firmadas directas vs vía backend.

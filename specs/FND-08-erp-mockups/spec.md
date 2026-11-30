@@ -2,7 +2,7 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| 🟡 Esqueleto | erp | identity, restaurant, catalog, campaigns, orders, notifications, analytics | 0 · Fundaciones | FND-03, FND-04 |
+| 🟡 Esqueleto | erp | identity, restaurant, catalog, campaigns, notifications, analytics | 0 · Fundaciones | FND-03, FND-04 |
 
 ## Objetivo
 
@@ -16,7 +16,6 @@ Navegación (sin "Configuración": el MVP solo muestra lo que funciona):
 |---|---|
 | — | Inicio |
 | Mi negocio | Mi restaurante (perfil, horario, marca, cobertura), Mi carta, Campañas |
-| Ventas | Pedidos (intenciones de pedido, NOT-01) |
 | Cuenta | Mi cuenta (correo y contraseña) |
 
 
@@ -27,13 +26,12 @@ Navegación (sin "Configuración": el MVP solo muestra lo que funciona):
 | `/forgot-password` | `ForgotPasswordView` | identity | AUTH-04 |
 | `/reset-password` | `ResetPasswordView` | identity | AUTH-04 |
 | `/onboarding` | `OnboardingView` | restaurant | REST-01 |
-| `/` | `DashboardView` | analytics | REST-05 |
+| `/` | `DashboardView` (pedidos iniciados por día, últimos 30 días) | analytics | REST-05 |
 | `/catalog` | `CatalogView` | catalog | CAT-01, CAT-02 |
 | `/catalog/dishes/new`, `/catalog/dishes/[id]` | `DishFormView` | catalog | CAT-01 |
 | `/catalog/import` | `CatalogImportView` (paso subir + paso revisar) | catalog | CAT-03, CAT-04 |
 | `/campaigns` | `CampaignsView` | campaigns | CAT-05 |
 | `/campaigns/new`, `/campaigns/[id]` | `CampaignFormView` | campaigns | CAT-05 |
-| `/orders` | `OrdersView` (en vivo + historial) | orders | NOT-01 |
 | `/notifications` | `NotificationsView` | notifications | NOT-02 |
 | `/restaurant` | `RestaurantProfileView` (pestaña Perfil) | restaurant | REST-01 |
 | `/restaurant/schedule` | `RestaurantScheduleView` (pestaña Horario) | restaurant | REST-01 |
@@ -41,15 +39,15 @@ Navegación (sin "Configuración": el MVP solo muestra lo que funciona):
 | `/restaurant/delivery` | `RestaurantDeliveryView` (pestaña Cobertura) | restaurant | REST-04 |
 | `/account` | `AccountView` (Mi cuenta) | identity | AUTH-04 |
 
-Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado (REST-03), campana de avisos (NOT-02) y aviso de pedido en vivo (NOT-01).
+Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado (REST-03) y campana de avisos (NOT-02). Sin "Pedidos" ni aviso de pedido en vivo: NOT-01 quedó fuera del MVP.
 
 ## Criterios de aceptación
 
 - [ ] Todas las rutas de la tabla existen y renderizan su View; `/login`, `/register`, `/forgot-password` y `/reset-password` fuera del grupo `(dashboard)`, el resto dentro.
-- [ ] Datos de ejemplo realistas de Abancay (platos, precios en céntimos mostrados con `formatPEN`, horarios, pedidos) en `apps/erp/src/modules/<module>/presentation/shared/fixtures/`.
+- [ ] Datos de ejemplo realistas de Abancay (platos, precios en céntimos mostrados con `formatPEN`, horarios, pedidos iniciados por día) en `apps/erp/src/modules/<module>/presentation/shared/fixtures/`.
 - [ ] Cada vista con datos muestra sus estados de carga (skeleton), vacío, error y éxito; se pueden previsualizar con el parámetro `?state=loading|empty|error` solo en desarrollo.
 - [ ] Formularios con validación visual (errores por campo, botón con estado "Guardando…") sin envío real.
-- [ ] Interacciones locales simuladas: interruptor abierto/cerrado, marcar plato agotado, ver detalle de una intención de pedido, silenciar el sonido de avisos, pasos del importador y del onboarding.
+- [ ] Interacciones locales simuladas: interruptor abierto/cerrado, marcar plato agotado, pasos del importador y del onboarding.
 - [ ] Mobile-first: correcto a 360 px, 768 px y 1280 px, sin scroll horizontal; acción principal al alcance del pulgar en móvil.
 - [ ] Solo tokens de color; revisado en tema claro y oscuro; navegable con teclado y con contraste AA.
 - [ ] Cumple [`ui-ux-pro`](../../.claude/skills/ui-ux-pro/SKILL.md), la [guía de UI](../../docs/guides/ui.md) y `AGENTS.md` (sin comentarios, JSX compacto, nombres en inglés, textos en español).
@@ -57,15 +55,15 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 
 ## Cómo
 
-- Jerarquía `page.tsx → View → Sections → Components → @mitay/ui`; estructura por pantalla de [ADR-0010](../../docs/adr/0010-presentation-by-screen.md): componentes de negocio (DishCard, OrderCard, ScheduleEditor, OpenStatusSwitch…) en `presentation/<screen>/components`, o en `presentation/shared` si los usan varias pantallas.
+- Jerarquía `page.tsx → View → Sections → Components → @mitay/ui`; estructura por pantalla de [ADR-0010](../../docs/adr/0010-presentation-by-screen.md): componentes de negocio (DishCard, ScheduleEditor, OpenStatusSwitch…) en `presentation/<screen>/components`, o en `presentation/shared` si los usan varias pantallas.
 - Los fixtures se tipan con tipos locales de `presentation`, con nombres y forma pensados para coincidir con los futuros tipos de `@mitay/core`, de modo que conectar datos reales sea solo cambiar la fuente.
 - Estado local con `useState` en los hooks de cada pantalla (`presentation/<screen>/hooks`); sin llamadas de red, sin `@mitay/api-client` ni lógica en `core`.
-- Se maqueta por bloques, en este orden sugerido: acceso → shell y dashboard → carta → pedidos y avisos → configuración y onboarding → campañas → importador.
+- Se maqueta por bloques, en este orden sugerido: acceso → shell y dashboard → carta → avisos → configuración y onboarding → campañas → importador.
 - Validar cada bloque con capturas de Playwright en móvil y escritorio.
 
 ## Avance
 
-- [x] Bloque 0 · Layout de baja fidelidad: `DashboardTemplate` en `@mitay/ui/templates` compuesto por `Sidebar` y `Topbar` (organisms) y `SidebarNavItem` (molecule), con sidebar fija en escritorio y menú lateral en móvil; `ErpLayout` con la navegación del ERP y rutas `/`, `/orders`, `/catalog`, `/campaigns`, `/restaurant`, `/account` con un contenedor de marcador por página.
+- [x] Bloque 0 · Layout de baja fidelidad: `DashboardTemplate` en `@mitay/ui/templates` compuesto por `Sidebar` y `Topbar` (organisms) y `SidebarNavItem` (molecule), con sidebar fija en escritorio y menú lateral en móvil; `ErpLayout` con la navegación del ERP y rutas `/`, `/orders` (retirada el 2026-11-30), `/catalog`, `/campaigns`, `/restaurant`, `/account` con un contenedor de marcador por página.
 - [x] Iconos de navegación con `lucide-react` (catalog, en `packages/ui` y las tres apps).
 - [x] Marca `AppBrand` (logo, nombre y app) y sidebar colapsable en escritorio con `useSidebarCollapsed` (se recuerda en `localStorage`): botón de panel junto a la marca; encogido, el logo se cambia por el botón al pasar el cursor; atajo `Ctrl + B`.
 - [x] Bloque 1 · Mi restaurante: layout con pestañas (`PageTabs`) y pestaña Perfil completa; Horario, Marca y Cobertura como marcadores. Nuevos en `@mitay/ui`: `card`, `skeleton`, `empty-state`; en `@mitay/utils`: `formatPeruvianPhone`, `toWhatsAppUrl`; hook `usePreviewState` para `?state=`.
@@ -78,12 +76,13 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 - [x] Bloque 8 · Subir carta (`/catalog/import`, botón "Subir carta" en Mi carta): lectura local de PDF digital con `pdfjs-dist` (sin OCR), revisión editable por categoría y confirmación simulada. Nuevo en `@mitay/ui`: `FileDropzone`. Primera carpeta `infrastructure/` en una app, para adaptadores que necesitan el navegador (ver [CAT-03](../CAT-03-pdf-extractor/spec.md)).
 - [x] Bloque 9 · Vista grilla (por defecto) o lista en Mi carta y en la revisión de Subir carta (`ViewModeToggle` + `useViewMode` en `catalog/presentation/shared`); preferencia en cookie leída en el servidor para evitar el parpadeo.
 - [x] Bloque 10 · Campañas (`/campaigns`, `/campaigns/new`, `/campaigns/[id]`): grilla con filtros por estado, formulario con atajos de fechas y vista previa, duplicar/repetir, finalizar ahora. Nuevos: módulo `core/campaigns`, `shared-kernel/calendarDate`, `FilterChip` compartido en la app (ver [CAT-05](../CAT-05-campaigns/spec.md)).
-- [ ] Pendiente para alta fidelidad: contador de pedidos en la navegación (NOT-01) y `sheet` de FND-03 para el menú móvil.
+- [x] Retirada la pantalla "Pedidos" (`/orders`) y su ítem del menú: el resumen de pedidos iniciados va en Inicio ([REST-05](../REST-05-metrics/spec.md)); ver la decisión en [NOT-01](../NOT-01-live-orders/spec.md).
+- [ ] Pendiente para alta fidelidad: `sheet` de FND-03 para el menú móvil.
 
 ## Fuera de alcance
 
 - Conexión al backend, autenticación real, persistencia y reglas de dominio en `@mitay/core` (van en cada spec funcional).
 - Mapa interactivo de cobertura (REST-04 depende de ADR 0007): se maqueta un contenedor reservado.
 - Subida real de imágenes y PDF (ADR 0006): solo la UI del dropzone.
-- Tiempo real de pedidos (ADR 0008): se simula con datos fijos.
+- Pedidos en vivo, lista o detalle de pedidos (NOT-01 fuera del MVP).
 - Pantallas de `admin` y `web`.

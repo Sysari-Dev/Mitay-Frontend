@@ -2,9 +2,9 @@
 
 Fuente única del **estado del proyecto**. Al iniciar una sesión, leer este archivo y luego solo el spec de la tarea a trabajar.
 
-Progreso: **2 hechas**, **7 con UI lista**, **2 en esqueleto**, **24 pendientes** de 35.
+Progreso: **2 hechas**, **7 con UI lista**, **2 en esqueleto**, **23 pendientes** y **1 fuera del MVP** de 35.
 
-Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente
+Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente · ⛔ Fuera del MVP (decisión registrada en su spec)
 
 Una tarea pasa a 🔵 cuando su pantalla está maquetada en FND-08 y aprobada; pasa a ✅ solo cuando funciona con el backend real.
 
@@ -22,7 +22,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | ADM | Administración y auditoría de Sysari | admin |
 | WEB | Landing, captación B2B, SEO e ingresos (no están en el documento original) | web |
 
-**Fuera de este repo** (app mobile del cliente, React Native/Expo): ORD-01 perfil del consumidor, ORD-02 exploración, ORD-03 validación de horario y cobertura, ORD-04 registro de intención de pedido. Lo que se reutiliza aquí: las intenciones de ORD-04 se **leen** en NOT-01, REST-05 y ADM-04; la regla de ORD-03 (`canPlaceOrder`) puede vivir en `@mitay/core` para que Expo la importe; los datos públicos de ORD-02 alimentan WEB-03.
+**Fuera de este repo** (app mobile del cliente, React Native/Expo): ORD-01 perfil del consumidor, ORD-02 exploración, ORD-03 validación de horario y cobertura, ORD-04 registro de intención de pedido. Lo que se reutiliza aquí: las intenciones de ORD-04 se **leen solo como métricas agregadas** en REST-05 (Inicio del ERP) y ADM-04 (admin), sin datos personales del cliente; la regla de ORD-03 (`canPlaceOrder`) puede vivir en `@mitay/core` para que Expo la importe; los datos públicos de ORD-02 alimentan WEB-03.
 
 ## Fase 0 · Fundaciones
 
@@ -66,7 +66,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 
 | Código | Tarea | Apps | Estado | Depende de |
 |---|---|---|---|---|
-| [NOT-01](NOT-01-live-orders/spec.md) | Alertas de pedido en tiempo real | erp | ⬜ Pendiente | FND-04, AUTH-03 |
+| [NOT-01](NOT-01-live-orders/spec.md) | Alertas de pedido en tiempo real | erp | ⛔ Fuera del MVP | — |
 | [NOT-02](NOT-02-admin-notices/spec.md) | Avisos administrativos | admin, erp | ⬜ Pendiente | FND-04, AUTH-03 |
 | [ADM-01](ADM-01-tenants-users/spec.md) | Control de inquilinos y usuarios | admin | ⬜ Pendiente | FND-04, AUTH-03 |
 | [ADM-03](ADM-03-plans-banners/spec.md) | Gestor de publicidad y planes | admin | ⬜ Pendiente | ADM-01, ADM-02 |
@@ -77,12 +77,23 @@ Este repo implementa la parte **web** del documento de requerimientos:
 
 | Código | Tarea | Apps | Estado | Depende de |
 |---|---|---|---|---|
-| [REST-05](REST-05-metrics/spec.md) | Resumen de métricas básicas | erp | ⬜ Pendiente | FND-04 |
+| [REST-05](REST-05-metrics/spec.md) | Inicio: pedidos iniciados por día (30 días) | erp | ⬜ Pendiente | FND-04 |
 | [CAT-03](CAT-03-pdf-extractor/spec.md) | Extractor de cartas en PDF | erp | 🔵 UI lista | CAT-01 |
 | [CAT-04](CAT-04-bulk-confirm/spec.md) | Confirmación masiva de carta | erp | 🔵 UI lista | CAT-03 |
 | [CAT-05](CAT-05-campaigns/spec.md) | Publicación de eventos y campañas | erp | 🔵 UI lista | CAT-01, REST-02 |
 | [ADM-04](ADM-04-conversions/spec.md) | Auditoría de conversiones | admin | ⬜ Pendiente | ADM-01 |
 | [ADM-05](ADM-05-audit-log/spec.md) | Registro de actividad del sistema | admin | ⬜ Pendiente | ADM-01 |
+
+## Decisiones de producto
+
+| Fecha | Decisión | Detalle |
+|---|---|---|
+| 2026-11-30 | Sin pantalla "Pedidos" en el ERP | El MVP mide impacto; el pedido se atiende en WhatsApp. Ver [NOT-01](NOT-01-live-orders/spec.md) |
+| 2026-11-30 | Inicio muestra "pedidos iniciados" por día, últimos 30 días | Nunca "ventas": no sabemos si el cliente envió el WhatsApp. Ver [REST-05](REST-05-metrics/spec.md) |
+| 2026-11-30 | Planes Free y Plus | Free: eventos limitados y 30 días de métricas. Plus: sin límites en eventos, paneles y analítica. Ver [ADM-03](ADM-03-plans-banners/spec.md) |
+| 2026-11-30 | Sin datos personales del cliente fuera de WhatsApp | El ERP no muestra nombre, teléfono ni ubicación; el admin usa ID anónimo y distrito. Ver [ADM-04](ADM-04-conversions/spec.md) |
+
+**Siguiente tarea sugerida:** [REST-05](REST-05-metrics/spec.md), maquetar Inicio con el gráfico de pedidos iniciados de los últimos 30 días.
 
 ## Decisiones pendientes con backend
 
@@ -90,7 +101,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 |---|---|---|
 | 0005-auth | Refresh token: cookie httpOnly y variante para Expo | AUTH-03 |
 | 0006-uploads | Subida de imágenes: URL firmada vs vía backend | REST-02, CAT-01, CAT-05 |
-| 0008-realtime | Tiempo real: WebSocket vs SSE | NOT-01 |
+| 0008-realtime | Tiempo real: WebSocket vs SSE | Nada: no se necesita en el MVP (NOT-01 fuera) |
 | 0009-analytics | Herramienta de analítica web | WEB-05 |
 
 ## Flujo de trabajo (SDD)

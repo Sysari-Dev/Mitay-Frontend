@@ -41,6 +41,10 @@ Anunciar promociones o eventos temporales (Halloween, aniversario) con imagen y 
 | POST | `/campaigns/:id/end` | Finalizar ahora (o `PUT` con `endsOn` = ayer) |
 | GET | `/public/restaurants/:slug/campaigns` | Solo activas, para la carta pública y la app (el backend filtra por fecha) |
 
+## Planes
+
+En el plan Free la cantidad de eventos será limitada y en Plus no tendrá límite ([ADM-03](../ADM-03-plans-banners/spec.md)). El límite exacto está por definir; cuando exista, se valida en el dominio (`canCreateCampaign(plan, campaigns, today)`) y la UI muestra cuántos quedan.
+
 ## Fuera de alcance
 
 - Vincular la campaña a platos específicos de la carta.

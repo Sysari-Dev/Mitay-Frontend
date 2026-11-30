@@ -40,8 +40,8 @@ El código de un spec (CAT, NOT, REST…) agrupa tareas del documento de requeri
 | `restaurant` | Datos del local: perfil, horario, marca, cobertura, abierto/cerrado | REST-01..04 | erp (y lectura en web/admin) |
 | `catalog` | Carta: categorías, platos, disponibilidad, importación | CAT-01..04 | erp (y lectura en web) |
 | `campaigns` | Promociones y eventos con vigencia | CAT-05 | erp (y lectura en web) |
-| `orders` | Intenciones de pedido (alerta y lista), dominio de ORD-03 compartido con Expo | NOT-01 | erp, admin |
-| `analytics` | Métricas del restaurante (producto de pago) | REST-05 | erp |
+| `orders` | Intenciones de pedido (registro y tipo), dominio de ORD-03 compartido con Expo. Sin pantalla en el ERP: sus métricas se leen en `analytics` | ORD-03, ORD-04 | Expo; métricas en erp y admin |
+| `analytics` | Métricas del restaurante: pedidos iniciados por día (Free: 30 días; Plus: sin límite) | REST-05 | erp |
 | `notifications` | Avisos de Sysari y del sistema | NOT-02 | erp, admin |
 | `administration` | Gestión interna de Sysari | ADM-01..05 | admin |
 | `marketing` | Landing, captación y SEO | WEB-01..06 | web |

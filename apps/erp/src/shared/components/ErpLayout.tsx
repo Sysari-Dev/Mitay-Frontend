@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { BookOpen, CircleUserRound, House, Megaphone, ReceiptText, Store } from 'lucide-react'
+import { BookOpen, CircleUserRound, House, Megaphone, Store } from 'lucide-react'
 import { ThemeToggle } from '@mitay/ui/molecules/theme-toggle'
 import { type SidebarNavGroup } from '@mitay/ui/organisms/sidebar'
 import { DashboardTemplate } from '@mitay/ui/templates/dashboard-template'
@@ -17,10 +17,6 @@ const erpNavigation: SidebarNavGroup[] = [
       { href: '/catalog', label: 'Mi carta', icon: <BookOpen /> },
       { href: '/campaigns', label: 'Campañas', icon: <Megaphone /> },
     ],
-  },
-  {
-    label: 'Ventas',
-    items: [{ href: '/orders', label: 'Pedidos', icon: <ReceiptText /> }],
   },
   {
     label: 'Cuenta',
