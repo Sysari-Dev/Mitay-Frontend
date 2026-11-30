@@ -25,10 +25,7 @@ function SidebarNavItem({ href, label, icon, isActive = false }: SidebarNavItemP
     >
       <span
         aria-hidden
-        className={cn(
-          'flex size-5 shrink-0 items-center justify-center [&_svg]:size-5',
-          isActive ? 'text-sidebar-primary' : 'opacity-70',
-        )}
+        className={cn('flex size-5 shrink-0 items-center justify-center [&_svg]:size-5', !isActive && 'opacity-70')}
       >
         {icon}
       </span>

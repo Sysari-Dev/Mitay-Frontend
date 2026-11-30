@@ -80,6 +80,7 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 - [x] Bloque 11 · Mi cuenta (`/account`): datos de la cuenta, cambio de contraseña con requisitos en vivo, aviso para cuentas Google, plan Free, cerrar sesión (aquí y en todos los dispositivos) y eliminar cuenta con confirmación escrita. Nuevos: módulo `core/identity` y `shared-kernel/plan` (ver [AUTH-04](../AUTH-04-password-management/spec.md)).
 - [x] Bloque 12 · Inicio (`/`): saludo con estado del local, gráfico de pedidos iniciados de los últimos 30 días (barras CSS) y accesos a Mi carta y Campañas. Nuevos: módulo `core/analytics` y `readRequestTime` en `apps/erp/src/shared/server` (ver [REST-05](../REST-05-metrics/spec.md)).
 - [x] Logo oficial: versiones SVG `sm`, `md` y `xl` en `packages/ui/src/assets/brand/`, componente `Logo` en `@mitay/ui` (usado por `AppBrand`) e íconos de las tres apps (`favicon.ico`, `icon.svg`, `apple-icon.png`). Guía en [ui.md](../../docs/guides/ui.md#logo).
+- [x] Ítem activo del sidebar en coral suave (`sidebar-accent` + `sidebar-accent-foreground`, también el ícono), sin morado ni sombra. Se probó un sidebar flotante y se descartó: el sidebar sigue fijo.
 - [ ] Pendiente para alta fidelidad: `sheet` de FND-03 para el menú móvil.
 
 ## Fuera de alcance
