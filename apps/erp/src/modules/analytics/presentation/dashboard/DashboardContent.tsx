@@ -7,11 +7,20 @@ import { Button } from '@mitay/ui/atoms/button'
 import { EmptyState } from '@mitay/ui/molecules/empty-state'
 import { usePreviewState } from '@/shared/hooks/usePreviewState'
 import { DashboardBody } from '@/modules/analytics/presentation/dashboard/DashboardBody'
+import { useAppPromo } from '@/modules/analytics/presentation/dashboard/hooks/useAppPromo'
 import { useDashboard } from '@/modules/analytics/presentation/dashboard/hooks/useDashboard'
+import { AppPromoSection } from '@/modules/analytics/presentation/dashboard/sections/AppPromoSection'
 
-export function DashboardContent({ today, nowIso }: { today: DateKey; nowIso: string }) {
+type DashboardContentProps = {
+  today: DateKey
+  nowIso: string
+  isAppPromoDismissed: boolean
+}
+
+export function DashboardContent({ today, nowIso, isAppPromoDismissed }: DashboardContentProps) {
   const status = usePreviewState()
   const dashboard = useDashboard({ today, nowIso, hasNoOrderIntents: status === 'empty' })
+  const { isAppPromoVisible, dismissAppPromo } = useAppPromo(isAppPromoDismissed)
   if (status === 'loading') return <DashboardBody />
   if (status === 'error') {
     return (
@@ -31,5 +40,10 @@ export function DashboardContent({ today, nowIso }: { today: DateKey; nowIso: st
       />
     )
   }
-  return <DashboardBody dashboard={dashboard} />
+  return (
+    <DashboardBody
+      dashboard={dashboard}
+      appPromo={isAppPromoVisible ? <AppPromoSection onDismiss={dismissAppPromo} /> : null}
+    />
+  )
 }

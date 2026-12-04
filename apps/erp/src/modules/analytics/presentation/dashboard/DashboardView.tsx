@@ -2,10 +2,11 @@ import { Suspense } from 'react'
 import { readRequestTime } from '@/shared/server/readRequestTime'
 import { DashboardBody } from '@/modules/analytics/presentation/dashboard/DashboardBody'
 import { DashboardContent } from '@/modules/analytics/presentation/dashboard/DashboardContent'
+import { readIsAppPromoDismissed } from '@/modules/analytics/presentation/dashboard/readIsAppPromoDismissed'
 
 async function DashboardContentForNow() {
-  const { today, nowIso } = await readRequestTime()
-  return <DashboardContent today={today} nowIso={nowIso} />
+  const [{ today, nowIso }, isAppPromoDismissed] = await Promise.all([readRequestTime(), readIsAppPromoDismissed()])
+  return <DashboardContent today={today} nowIso={nowIso} isAppPromoDismissed={isAppPromoDismissed} />
 }
 
 export function DashboardView() {

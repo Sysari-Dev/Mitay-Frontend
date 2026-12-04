@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { CircleUserRound, LogOut, Store, UserRound } from 'lucide-react'
+import { CircleUserRound, LogOut, Smartphone, Store, UserRound } from 'lucide-react'
 import { Button } from '@mitay/ui/atoms/button'
 import {
   DropdownMenu,
@@ -14,10 +14,12 @@ import {
 import { SignOutConfirmDialog } from '@/modules/identity/presentation/shared/components/SignOutConfirmDialog'
 import { accountFixture } from '@/modules/identity/presentation/shared/fixtures/accountFixture'
 import { redirectToWeb } from '@/modules/identity/presentation/shared/redirectToWeb'
+import { AppDownloadDialog } from '@/shared/components/AppDownloadDialog'
 
 export function UserMenu() {
   const account = accountFixture
   const [isConfirmingSignOut, setIsConfirmingSignOut] = useState(false)
+  const [isAppDownloadOpen, setIsAppDownloadOpen] = useState(false)
 
   return (
     <>
@@ -45,6 +47,10 @@ export function UserMenu() {
               Mi restaurante
             </Link>
           </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setIsAppDownloadOpen(true)}>
+            <Smartphone />
+            Descargar la app MITAY
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem tone="destructive" onSelect={() => setIsConfirmingSignOut(true)}>
             <LogOut />
@@ -57,6 +63,7 @@ export function UserMenu() {
         onOpenChange={setIsConfirmingSignOut}
         onConfirm={redirectToWeb}
       />
+      <AppDownloadDialog open={isAppDownloadOpen} onOpenChange={setIsAppDownloadOpen} />
     </>
   )
 }

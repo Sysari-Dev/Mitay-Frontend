@@ -27,3 +27,4 @@ catalog:
   react-leaflet: "^5.0.0"
   "@types/leaflet": "^1.9.22"
   pdfjs-dist: "^6.5.438"
+  qrcode.react: "^4.2.0"
