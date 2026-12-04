@@ -53,7 +53,7 @@ export function OrderIntentsChart({ days }: { days: readonly DailyOrderIntents[]
                 className={cn(
                   'w-full rounded-t-sm transition-[opacity,height] duration-200 motion-reduce:transition-none',
                   day.count === 0 ? 'bg-muted h-0.5' : 'bg-chart-1',
-                  day.count > 0 && (isActive ? 'opacity-100' : 'opacity-55 group-hover:opacity-80'),
+                  day.count > 0 && (isActive ? 'opacity-100' : 'opacity-55 group-hover:opacity-80 dark:opacity-70 dark:group-hover:opacity-90'),
                 )}
                 style={day.count === 0 ? undefined : { height: `${(day.count / maxCount) * 100}%` }}
               />

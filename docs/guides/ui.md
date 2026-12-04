@@ -99,6 +99,7 @@ En `packages/ui/src/styles/globals.css`: claros en `:root`, oscuros en `.dark`. 
 | Radios | `rounded-sm` … `rounded-2xl` |
 
 - **Tema por defecto: siempre claro** (`DEFAULT_THEME = 'light'`), aunque el sistema esté en oscuro. La elección del usuario se guarda en `localStorage` (`mitay-theme`).
+- **Tema oscuro casi negro (estilo AMOLED):** fondos y superficies neutros con saturación mínima (`background` L 0.12, `card` 0.165, `popover` 0.19), sin tono marrón. El coral y los colores de estado son los mismos de siempre; solo `accent` y `sidebar-accent` conservan un leve tinte coral para el hover. Evitar opacidades bajas de `primary` sobre fondo oscuro: se ven café.
 - `@mitay/ui/lib/theme`: `themeScript` (en el `<head>` de cada `layout.tsx`), `applyTheme('light' | 'dark' | 'system')`.
 - `@mitay/ui/molecules/theme-toggle` y `@mitay/ui/organisms/theme-preview`.
 - Un color nuevo se agrega en tres lugares: `:root`, `.dark` y `@theme inline`.
