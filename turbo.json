@@ -13,6 +13,7 @@
       ],
       "env": [
         "NEXT_PUBLIC_WEB_URL",
+        "NEXT_PUBLIC_ERP_URL",
         "NEXT_PUBLIC_GOOGLE_PLAY_URL",
         "NEXT_PUBLIC_APP_STORE_URL"
       ],

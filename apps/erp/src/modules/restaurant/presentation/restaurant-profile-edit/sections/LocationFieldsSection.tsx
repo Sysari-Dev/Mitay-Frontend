@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@mita
 import { Input } from '@mitay/ui/atoms/input'
 import { Select } from '@mitay/ui/atoms/select'
 import { FormField } from '@mitay/ui/molecules/form-field'
-import { abancayDistrictsFixture } from '@/modules/restaurant/presentation/shared/fixtures/districtOptionsFixture'
+import { abancayDistrictsFixture } from '@/shared/fixtures/districtOptionsFixture'
 
 const districtOptions = abancayDistrictsFixture.map((district) => ({ value: district.id, label: district.name }))
 

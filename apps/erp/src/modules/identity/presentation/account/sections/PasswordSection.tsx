@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import { FormField } from '@mitay/ui/molecules/form-field'
 import { PasswordInput } from '@mitay/ui/molecules/password-input'
-import { PasswordChecklist } from '@/modules/identity/presentation/account/components/PasswordChecklist'
+import { PasswordChecklist } from '@/modules/identity/presentation/shared/components/PasswordChecklist'
 import { useChangePasswordForm } from '@/modules/identity/presentation/account/hooks/useChangePasswordForm'
 
 function ChangePasswordForm({ email }: { email: string }) {

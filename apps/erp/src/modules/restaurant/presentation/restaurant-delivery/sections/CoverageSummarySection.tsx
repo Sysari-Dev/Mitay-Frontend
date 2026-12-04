@@ -7,7 +7,7 @@ import { distanceKm } from '@mitay/core/shared-kernel'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import { cn } from '@mitay/ui/lib/utils'
-import { abancayDistrictsFixture } from '@/modules/restaurant/presentation/shared/fixtures/districtOptionsFixture'
+import { abancayDistrictsFixture } from '@/shared/fixtures/districtOptionsFixture'
 
 const kilometersFormatter = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 1 })
 

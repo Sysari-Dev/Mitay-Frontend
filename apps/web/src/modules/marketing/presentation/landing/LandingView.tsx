@@ -1,7 +1,7 @@
 import { Button } from '@mitay/ui/atoms/button'
 import { ThemeToggle } from '@mitay/ui/molecules/theme-toggle'
 
-import { erpUrl } from '@/shared/lib/env'
+import { erpLoginUrl } from '@/shared/lib/env'
 
 export function LandingView() {
   return (
@@ -13,7 +13,7 @@ export function LandingView() {
         <div className="flex items-center gap-3">
           <ThemeToggle />
           <Button asChild color="secondary" size="sm">
-            <a href={erpUrl}>Soy restaurante</a>
+            <a href={erpLoginUrl}>Soy restaurante</a>
           </Button>
         </div>
       </header>
@@ -28,7 +28,7 @@ export function LandingView() {
           ¿Tienes un restaurante? Publica tu carta en MITAY y recibe pedidos sin pagar comisiones.
         </p>
         <Button asChild size="lg">
-          <a href={erpUrl}>Ingresar al panel de mi restaurante</a>
+          <a href={erpLoginUrl}>Ingresar al panel de mi restaurante</a>
         </Button>
         <div className="mt-8 grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="h-32 rounded-xl border-2 border-dashed bg-muted" />

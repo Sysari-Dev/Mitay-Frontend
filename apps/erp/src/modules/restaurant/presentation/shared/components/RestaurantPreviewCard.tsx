@@ -31,7 +31,7 @@ export function RestaurantPreviewCard({ profile }: { profile?: RestaurantProfile
   const status = getRestaurantOpenStatus(profile, new Date())
   return (
     <Card style={getBrandStyle(profile.brandColor)} className="overflow-hidden">
-      <div className="bg-brand/15 relative h-24">
+      <div className="bg-brand/15 dark:from-brand/45 dark:to-brand/15 relative h-24 dark:bg-transparent dark:bg-linear-to-br">
         {profile.bannerUrl && (
           <Image src={profile.bannerUrl} alt="" fill unoptimized sizes="320px" className="object-cover" />
         )}

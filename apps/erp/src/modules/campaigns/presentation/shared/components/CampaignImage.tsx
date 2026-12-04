@@ -14,7 +14,7 @@ export function CampaignImage({ imageUrl, format, isDimmed = false, sizes, class
   return (
     <div
       className={cn(
-        'bg-primary/10 text-primary relative flex items-center justify-center overflow-hidden',
+        'bg-primary/10 dark:bg-muted text-primary relative flex items-center justify-center overflow-hidden',
         format === 'banner' ? 'aspect-3/1' : 'aspect-square',
         isDimmed && 'opacity-60 grayscale',
         className,

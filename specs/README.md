@@ -2,7 +2,7 @@
 
 Fuente única del **estado del proyecto**. Al iniciar una sesión, leer este archivo y luego solo el spec de la tarea a trabajar.
 
-Progreso: **2 hechas**, **8 con UI lista**, **4 en esqueleto o en progreso**, **20 pendientes** y **1 fuera del MVP** de 35.
+Progreso: **2 hechas**, **8 con UI lista**, **5 en esqueleto o en progreso**, **19 pendientes** y **1 fuera del MVP** de 35.
 
 Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente · ⛔ Fuera del MVP (decisión registrada en su spec)
 
@@ -41,7 +41,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 
 | Código | Tarea | Apps | Estado | Depende de |
 |---|---|---|---|---|
-| [AUTH-01](AUTH-01-login-register/spec.md) | Registro e inicio de sesión | erp, admin | ⬜ Pendiente | FND-03, FND-05, AUTH-03 |
+| [AUTH-01](AUTH-01-login-register/spec.md) | Registro e inicio de sesión | erp, admin | 🟡 Login, registro y verificación de correo del ERP listos (UI) | FND-03, FND-05, AUTH-03 |
 | [AUTH-02](AUTH-02-google-login/spec.md) | Autenticación con Google | erp | ⬜ Pendiente | AUTH-01 |
 | [AUTH-03](AUTH-03-sessions/spec.md) | Gestión de sesiones y roles | erp, admin | ⬜ Pendiente | FND-05 |
 | [AUTH-04](AUTH-04-password-management/spec.md) | Gestión de contraseñas y Mi cuenta | erp, admin | 🟡 Mi cuenta lista; falta recuperación | AUTH-01 |
@@ -94,7 +94,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | 2026-12-04 | Topbar del ERP solo con avisos, tema y usuario | El interruptor abierto/cerrado sale de la topbar; Cerrar sesión lleva a la web. Ver [REST-03](REST-03-availability/spec.md) |
 | 2026-11-30 | Sin datos personales del cliente fuera de WhatsApp | El ERP no muestra nombre, teléfono ni ubicación; el admin usa ID anónimo y distrito. Ver [ADM-04](ADM-04-conversions/spec.md) |
 
-**Siguiente tarea sugerida:** completar el maquetado del ERP (FND-08): acceso (`/login`, `/register`, recuperar contraseña) y onboarding.
+**Siguiente tarea sugerida:** completar el acceso del ERP (FND-08): `/forgot-password` y `/reset-password`, y luego el onboarding. El contrato del registro con backend ya está en AUTH-01.
 
 ## Decisiones pendientes con backend
 
