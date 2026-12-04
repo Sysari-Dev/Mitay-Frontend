@@ -2,7 +2,11 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | admin | administration | 4 · Crecimiento y analítica | ADM-01 |
+| ⛔ Fuera del MVP | admin | administration | 4 · Crecimiento y analítica | ADM-01 |
+
+## Decisión (2026-12-04)
+
+Se **retira del MVP**: el MVP debe ser funcional y operativo, sin módulos que no se usarán al lanzar. Se quitan su ruta y su ítem del menú del admin; esta spec se conserva para retomarla después.
 
 ## Objetivo
 

@@ -1,4 +1,4 @@
-# ADM-01 · Control de inquilinos y usuarios
+# ADM-01 · Restaurantes y clientes
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
@@ -6,12 +6,12 @@
 
 ## Objetivo
 
-Ver y moderar todos los restaurantes y clientes, con bloqueo preventivo.
+Ver y moderar todos los restaurantes y los clientes de la app, con bloqueo preventivo. "Clientes" son solo los usuarios de la app mobile; las cuentas de los restaurantes (OWNER) se ven dentro del detalle de cada restaurante.
 
 ## Rutas y pantallas
 
-- `/tenants` → `TenantsView`, `/tenants/[id]` → `TenantDetailView`
-- `/users` → `UsersView`
+- `/restaurants` → `RestaurantsView`, `/restaurants/[id]` → `RestaurantDetailView`
+- `/customers` → `CustomersView` (clientes de la app)
 
 ## Criterios de aceptación
 

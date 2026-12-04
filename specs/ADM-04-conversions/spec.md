@@ -1,4 +1,4 @@
-# ADM-04 · Auditoría de conversiones
+# ADM-04 · Métricas de pedidos
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Medir cuántas intenciones de pedido genera MITAY para cada negocio, y qué día
 
 ## Rutas y pantallas
 
-- `/conversions` → `ConversionsView`
+- `/metrics` → `MetricsView` (menú: "Métricas")
 
 ## Criterios de aceptación
 

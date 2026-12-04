@@ -100,6 +100,7 @@ En `packages/ui/src/styles/globals.css`: claros en `:root`, oscuros en `.dark`. 
 
 - **Tema por defecto: siempre claro** (`DEFAULT_THEME = 'light'`), aunque el sistema esté en oscuro. La elección del usuario se guarda en `localStorage` (`mitay-theme`).
 - **Tema oscuro casi negro (estilo AMOLED):** fondos y superficies neutros con saturación mínima (`background` L 0.12, `card` 0.165, `popover` 0.19), sin tono marrón. El coral y los colores de estado son los mismos de siempre; solo `accent` y `sidebar-accent` conservan un leve tinte coral para el hover. Evitar opacidades bajas de `primary` sobre fondo oscuro: se ven café.
+- **Admin con acento Sysari:** `apps/admin/src/app/globals.css` redefine solo la familia de acento (`primary`, `accent`, `ring`, `chart-1`, `sidebar-primary`, `sidebar-accent`, `sidebar-ring` y sus `-foreground`) con el índigo de Sysari (`#3223D1` = `oklch(0.428 0.244 273)`; en oscuro `oklch(0.68 0.17 275)` para que se lea sobre negro). Fondos, bordes, estados y componentes son los mismos de `@mitay/ui`. Así el equipo distingue el admin del ERP de un vistazo.
 - `@mitay/ui/lib/theme`: `themeScript` (en el `<head>` de cada `layout.tsx`), `applyTheme('light' | 'dark' | 'system')`.
 - `@mitay/ui/molecules/theme-toggle` y `@mitay/ui/organisms/theme-preview`.
 - Un color nuevo se agrega en tres lugares: `:root`, `.dark` y `@theme inline`.

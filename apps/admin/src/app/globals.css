@@ -1,2 +1,36 @@
 @import "tailwindcss";
 @import "@mitay/ui/styles.css";
+
+:root {
+  --primary: oklch(0.428 0.244 273);
+  --primary-foreground: oklch(0.99 0.005 273);
+
+  --accent: oklch(0.95 0.03 275);
+  --accent-foreground: oklch(0.36 0.18 273);
+
+  --ring: oklch(0.428 0.244 273);
+  --chart-1: oklch(0.428 0.244 273);
+
+  --sidebar-primary: oklch(0.428 0.244 273);
+  --sidebar-primary-foreground: oklch(0.99 0.005 273);
+  --sidebar-accent: oklch(0.94 0.035 275);
+  --sidebar-accent-foreground: oklch(0.36 0.18 273);
+  --sidebar-ring: oklch(0.428 0.244 273);
+}
+
+.dark {
+  --primary: oklch(0.68 0.17 275);
+  --primary-foreground: oklch(0.17 0.04 275);
+
+  --accent: oklch(0.25 0.05 275);
+  --accent-foreground: oklch(0.96 0.015 275);
+
+  --ring: oklch(0.68 0.17 275);
+  --chart-1: oklch(0.68 0.17 275);
+
+  --sidebar-primary: oklch(0.66 0.17 275);
+  --sidebar-primary-foreground: oklch(0.17 0.04 275);
+  --sidebar-accent: oklch(0.24 0.05 275);
+  --sidebar-accent-foreground: oklch(0.97 0.003 275);
+  --sidebar-ring: oklch(0.68 0.17 275);
+}

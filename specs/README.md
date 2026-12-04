@@ -2,7 +2,7 @@
 
 Fuente única del **estado del proyecto**. Al iniciar una sesión, leer este archivo y luego solo el spec de la tarea a trabajar.
 
-Progreso: **2 hechas**, **8 con UI lista**, **5 en esqueleto o en progreso**, **19 pendientes** y **1 fuera del MVP** de 35.
+Progreso: **2 hechas**, **8 con UI lista**, **6 en esqueleto o en progreso**, **16 pendientes** y **3 fuera del MVP** de 35.
 
 Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente · ⛔ Fuera del MVP (decisión registrada en su spec)
 
@@ -31,7 +31,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | [FND-01](FND-01-monorepo/spec.md) | Monorepo y herramientas | todas | ✅ Hecho | — |
 | [FND-02](FND-02-design-system/spec.md) | Sistema de diseño base | todas | ✅ Hecho | FND-01 |
 | [FND-03](FND-03-ui-kit/spec.md) | Kit de componentes UI | todas | ⬜ Pendiente | FND-02 |
-| [FND-04](FND-04-app-shell/spec.md) | Shell del ERP y del Admin | erp, admin | ⬜ Pendiente | FND-03 |
+| [FND-04](FND-04-app-shell/spec.md) | Shell del ERP y del Admin | erp, admin | 🟡 Shells maquetados; falta proteger rutas | FND-03 |
 | [FND-05](FND-05-data-layer/spec.md) | Capa de datos | erp, admin, web | ⬜ Pendiente | FND-01 |
 | [FND-06](FND-06-lint-rules/spec.md) | Reglas de arquitectura automáticas | todas | ⬜ Pendiente | FND-01 |
 | [FND-07](FND-07-ci-deploy/spec.md) | Git, CI y despliegue | todas | ⬜ Pendiente | FND-01 |
@@ -68,9 +68,9 @@ Este repo implementa la parte **web** del documento de requerimientos:
 |---|---|---|---|---|
 | [NOT-01](NOT-01-live-orders/spec.md) | Alertas de pedido en tiempo real | erp | ⛔ Fuera del MVP | — |
 | [NOT-02](NOT-02-admin-notices/spec.md) | Avisos administrativos | admin, erp | 🟡 Campana del ERP lista | FND-04, AUTH-03 |
-| [ADM-01](ADM-01-tenants-users/spec.md) | Control de inquilinos y usuarios | admin | ⬜ Pendiente | FND-04, AUTH-03 |
-| [ADM-03](ADM-03-plans-banners/spec.md) | Gestor de publicidad y planes | admin | ⬜ Pendiente | ADM-01, ADM-02 |
-| [WEB-03](WEB-03-city-directory/spec.md) | Directorio SEO por ciudad | web | ⬜ Pendiente | WEB-04, ADM-02, ADM-03 |
+| [ADM-01](ADM-01-tenants-users/spec.md) | Restaurantes y clientes | admin | ⬜ Pendiente | FND-04, AUTH-03 |
+| [ADM-03](ADM-03-plans-banners/spec.md) | Gestor de publicidad y planes | admin | ⛔ Fuera del MVP | ADM-01, ADM-02 |
+| [WEB-03](WEB-03-city-directory/spec.md) | Directorio SEO por ciudad | web | ⬜ Pendiente | WEB-04, ADM-02 |
 | [WEB-05](WEB-05-analytics/spec.md) | Medición y conversión | web, erp | ⬜ Pendiente | WEB-01, WEB-06 |
 
 ## Fase 4 · Crecimiento y analítica
@@ -81,8 +81,8 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | [CAT-03](CAT-03-pdf-extractor/spec.md) | Extractor de cartas en PDF | erp | 🔵 UI lista | CAT-01 |
 | [CAT-04](CAT-04-bulk-confirm/spec.md) | Confirmación masiva de carta | erp | 🔵 UI lista | CAT-03 |
 | [CAT-05](CAT-05-campaigns/spec.md) | Publicación de eventos y campañas | erp | 🔵 UI lista | CAT-01, REST-02 |
-| [ADM-04](ADM-04-conversions/spec.md) | Auditoría de conversiones | admin | ⬜ Pendiente | ADM-01 |
-| [ADM-05](ADM-05-audit-log/spec.md) | Registro de actividad del sistema | admin | ⬜ Pendiente | ADM-01 |
+| [ADM-04](ADM-04-conversions/spec.md) | Métricas de pedidos | admin | ⬜ Pendiente | ADM-01 |
+| [ADM-05](ADM-05-audit-log/spec.md) | Registro de actividad del sistema | admin | ⛔ Fuera del MVP | ADM-01 |
 
 ## Decisiones de producto
 
@@ -92,6 +92,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | 2026-11-30 | Inicio muestra "pedidos iniciados" por día, últimos 30 días | Nunca "ventas": no sabemos si el cliente envió el WhatsApp. Ver [REST-05](REST-05-metrics/spec.md) |
 | 2026-11-30 | Planes Free y Plus | Free: eventos limitados y 30 días de métricas. Plus: sin límites en eventos, paneles y analítica. Ver [ADM-03](ADM-03-plans-banners/spec.md) |
 | 2026-12-04 | Topbar del ERP solo con avisos, tema y usuario | El interruptor abierto/cerrado sale de la topbar; Cerrar sesión lleva a la web. Ver [REST-03](REST-03-availability/spec.md) |
+| 2026-12-04 | Admin del MVP: Restaurantes, Clientes, Ciudades, Avisos, Métricas y Mi cuenta | Planes y Publicidad (ADM-03) y Registro de actividad (ADM-05) salen del MVP; "Clientes" son solo los de la app. Ver [FND-04](FND-04-app-shell/spec.md) |
 | 2026-11-30 | Sin datos personales del cliente fuera de WhatsApp | El ERP no muestra nombre, teléfono ni ubicación; el admin usa ID anónimo y distrito. Ver [ADM-04](ADM-04-conversions/spec.md) |
 
 **Siguiente tarea sugerida:** completar el acceso del ERP (FND-08): `/forgot-password` y `/reset-password`, y luego el onboarding. El contrato del registro con backend ya está en AUTH-01.

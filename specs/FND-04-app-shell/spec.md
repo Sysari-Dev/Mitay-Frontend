@@ -2,7 +2,7 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | erp, admin | — | 0 · Fundaciones | FND-03 |
+| 🟡 Shell del ERP y del admin maquetados (UI); falta proteger rutas (AUTH-03) | erp, admin | — | 0 · Fundaciones | FND-03 |
 
 ## Objetivo
 
@@ -26,3 +26,8 @@ Estructura de navegación de los paneles: barra lateral, barra superior y conten
 
 - Template genérico en `packages/ui/src/templates/dashboard-template.tsx` recibe los items de navegación por props.
 - Los items concretos viven en `apps/<app>/src/shared/components/` (son de una sola app).
+
+## Avance
+
+- [x] Admin: grupo `app/(dashboard)/` con `AdminLayout` (`apps/admin/src/shared/components`) sobre `DashboardTemplate` de `@mitay/ui`, igual que el ERP. Barra lateral del MVP: Inicio · Operación (Restaurantes `/restaurants`, Clientes `/customers`, Ciudades `/cities`) · Comunicación (Avisos `/announcements`) · Seguimiento (Métricas `/metrics`) · Cuenta (Mi cuenta `/account`). Barra superior: interruptor de tema y menú de usuario (Mi cuenta, Cerrar sesión con confirmación → login del admin). Cada pantalla es una View que solo muestra su título (`PageTitle`), lista para maquetar. Acento índigo de Sysari (ver guía de UI). Planes, Publicidad (ADM-03) y Registro de actividad (ADM-05) quedan fuera del MVP.
+- [ ] `/restaurants/[id]` (detalle de restaurante, ADM-01): se crea al maquetar la lista.

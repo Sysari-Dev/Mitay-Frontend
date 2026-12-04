@@ -2,7 +2,7 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | web | marketing | 3 · Operación en vivo, administración y directorio | WEB-04, ADM-02, ADM-03 |
+| ⬜ Pendiente | web | marketing | 3 · Operación en vivo, administración y directorio | WEB-04, ADM-02 |
 
 ## Objetivo
 
@@ -17,7 +17,7 @@ Capturar búsquedas como "restaurantes en Abancay" con páginas públicas indexa
 ## Criterios de aceptación
 
 - [ ] Listado con filtros por categoría y "Abierto ahora" (`isOpenNow`)
-- [ ] Primeros puestos "Recomendados" para planes destacados, con etiqueta de patrocinio
+- [ ] Primeros puestos "Recomendados" para planes destacados, con etiqueta de patrocinio (después del MVP: depende de ADM-03, fuera del MVP desde 2026-12-04)
 - [ ] Ficha: logo, portada, horario, estado, carta de solo lectura, ubicación y CTA "Pide en la app"
 - [ ] Texto introductorio único por ciudad y categoría (no contenido duplicado)
 - [ ] Páginas estáticas con revalidación; 404 para ciudades inactivas
