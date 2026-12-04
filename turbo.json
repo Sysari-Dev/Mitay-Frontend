@@ -11,6 +11,9 @@
         "$TURBO_DEFAULT$",
         ".env*"
       ],
+      "env": [
+        "NEXT_PUBLIC_WEB_URL"
+      ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",

@@ -6,6 +6,12 @@ export {
 } from './domain/restaurantProfileSchema'
 export { findOverlappingRangeIndexes, TIME_PATTERN } from './domain/scheduleRules'
 export {
+  getPublicRestaurantPath,
+  getRestaurantOpenStatus,
+  type RestaurantOpenState,
+  type RestaurantOpenStatus,
+} from './domain/openStatus'
+export {
   toWeeklySchedule,
   toWeeklyScheduleForm,
   WEEK_DAYS_FROM_MONDAY,

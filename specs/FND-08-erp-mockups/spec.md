@@ -39,7 +39,7 @@ Navegación (sin "Configuración": el MVP solo muestra lo que funciona):
 | `/restaurant/delivery` | `RestaurantDeliveryView` (pestaña Cobertura) | restaurant | REST-04 |
 | `/account` | `AccountView` (Mi cuenta) | identity | AUTH-04 |
 
-Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado (REST-03) y campana de avisos (NOT-02). Sin "Pedidos" ni aviso de pedido en vivo: NOT-01 quedó fuera del MVP.
+Elementos globales en la topbar del shell (FND-04), en este orden: campana de avisos (NOT-02), interruptor de tema y menú de usuario. El interruptor abierto/cerrado (REST-03) salió de la topbar el 2026-12-04; su lugar se define en REST-03. Sin "Pedidos" ni aviso de pedido en vivo: NOT-01 quedó fuera del MVP.
 
 ## Criterios de aceptación
 
@@ -82,6 +82,8 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 - [x] Logo oficial: versiones SVG `sm`, `md` y `xl` en `packages/ui/src/assets/brand/`, componente `Logo` en `@mitay/ui` (usado por `AppBrand`) e íconos de las tres apps (`favicon.ico`, `icon.svg`, `apple-icon.png`). Guía en [ui.md](../../docs/guides/ui.md#logo).
 - [x] Sidebar: hover en coral suave (`sidebar-accent`) e ítem activo relleno en terracota (`sidebar-primary` + `sidebar-primary-foreground`, contraste AA), sin morado ni sombra. Se probó un sidebar flotante y se descartó: el sidebar sigue fijo.
 - [x] `ThemeToggle` como interruptor (`role="switch"`) con sol y luna y una perilla que se desliza, en lugar del botón "Modo oscuro"; lo usan las tres apps.
+- [x] Bloque 13 · Topbar: solo avisos, tema y usuario (también en móvil). Campana con contador de no leídos y panel tipo Facebook (filtros Todas / No leídas / Leídas, tiempo relativo, marcar uno al abrirlo o todos). Menú de usuario con nombre y correo, Mi cuenta, Mi restaurante y Cerrar sesión, que pide confirmación (`SignOutConfirmDialog`, también en Mi cuenta) y lleva a la web (`NEXT_PUBLIC_WEB_URL`, por defecto `http://localhost:3000`). Nuevos: módulo `core/notifications` y `formatRelativeTime` en `@mitay/utils`.
+- [x] Bloque 14 · Tarjeta de estado del local al pie del sidebar (`RestaurantStatusCard`), en lugar de "Tu restaurante": logo o iniciales con el color de marca, nombre, estado calculado ("Abierto · cierra 16:00", "Cerrado · abre 18:00", "Cerrado por hoy", "Cerrado temporalmente") que se actualiza cada minuto. Sin interruptor ni enlace a la ficha pública. Encogido: solo el logo con un punto de color. Regla en `getRestaurantOpenStatus` (`core/restaurant`), compartida con Inicio y la vista previa de Mi restaurante.
 - [x] Título de pestaña fijo por app, sin la ruta: `Mitay | Restaurante` (erp), `Mitay | Admin` (admin), `Mitay` (web).
 - [ ] Pendiente para alta fidelidad: `sheet` de FND-03 para el menú móvil.
 

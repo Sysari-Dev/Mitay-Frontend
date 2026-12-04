@@ -10,7 +10,7 @@ Interruptor manual para cerrar temporalmente el restaurante ante imprevistos, si
 
 ## Rutas y pantallas
 
-- Interruptor en la topbar del ERP (visible en todas las páginas)
+- Interruptor abierto/cerrado: ya no va en la topbar del ERP (decisión del 2026-12-04, la topbar queda con avisos, tema y usuario). Definir su ubicación, por ejemplo en Inicio o en Mi restaurante. El estado calculado ya se muestra en la tarjeta del pie del sidebar (`RestaurantStatusCard`), sin interruptor por decisión del 2026-12-04.
 
 ## Criterios de aceptación
 

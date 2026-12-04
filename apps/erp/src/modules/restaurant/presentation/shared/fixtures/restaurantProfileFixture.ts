@@ -6,6 +6,7 @@ export type RestaurantProfile = {
   businessName: string
   ruc: string
   slug: string
+  citySlug: string
   slogan: string | null
   whatsappPhone: string
   contactPhone: string | null
@@ -41,6 +42,7 @@ export const restaurantProfileFixture: RestaurantProfile = {
   businessName: 'Inversiones Gastronómicas Doña Juana S.A.C.',
   ruc: '20601234565',
   slug: 'picanteria-dona-juana',
+  citySlug: 'abancay',
   slogan: 'Sabor apurimeño desde 1998',
   whatsappPhone: '987654321',
   contactPhone: null,

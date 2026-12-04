@@ -1,12 +1,7 @@
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import { cn } from '@mitay/ui/lib/utils'
-import type { DashboardData, OpenStatus } from '@/modules/analytics/presentation/dashboard/hooks/useDashboard'
-
-const openStatusLabels: Record<OpenStatus, string> = {
-  open: 'Abierto ahora',
-  closed: 'Cerrado ahora',
-  paused: 'Cerrado temporalmente',
-}
+import type { DashboardData } from '@/modules/analytics/presentation/dashboard/hooks/useDashboard'
+import { getOpenStatusLabel, openStateDotClassNames } from '@/modules/restaurant/presentation/shared/openStatusLabel'
 
 export function DashboardHeaderSection({ dashboard }: { dashboard?: DashboardData }) {
   if (!dashboard) {
@@ -26,9 +21,9 @@ export function DashboardHeaderSection({ dashboard }: { dashboard?: DashboardDat
         <span className="text-foreground inline-flex items-center gap-1.5 text-sm font-medium">
           <span
             aria-hidden
-            className={cn('size-2 rounded-full', dashboard.openStatus === 'open' ? 'bg-success' : 'bg-muted-foreground')}
+            className={cn('size-2 rounded-full', openStateDotClassNames[dashboard.openStatus.state])}
           />
-          {openStatusLabels[dashboard.openStatus]}
+          {getOpenStatusLabel(dashboard.openStatus)}
         </span>
       </p>
     </header>

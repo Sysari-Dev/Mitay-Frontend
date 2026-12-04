@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
 import { BookOpen, CircleUserRound, House, Megaphone, Store } from 'lucide-react'
 import { ThemeToggle } from '@mitay/ui/molecules/theme-toggle'
 import { type SidebarNavGroup } from '@mitay/ui/organisms/sidebar'
 import { DashboardTemplate } from '@mitay/ui/templates/dashboard-template'
-import { LayoutPlaceholder } from '@/shared/components/LayoutPlaceholder'
+import { UserMenu } from '@/modules/identity/presentation/user-menu/UserMenu'
+import { NoticesMenu } from '@/modules/notifications/presentation/notices-menu/NoticesMenu'
+import { RestaurantStatusCard } from '@/modules/restaurant/presentation/restaurant-status-card/RestaurantStatusCard'
 
 const erpNavigation: SidebarNavGroup[] = [
   {
@@ -24,31 +25,12 @@ const erpNavigation: SidebarNavGroup[] = [
   },
 ]
 
-function RestaurantCard() {
-  return (
-    <Link
-      href="/restaurant"
-      title="Ver mi restaurante"
-      className="hover:bg-sidebar-foreground/5 focus-visible:ring-sidebar-ring flex items-center gap-3 rounded-lg p-2 transition-colors outline-none focus-visible:ring-2 group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0"
-    >
-      <LayoutPlaceholder label="" className="size-10 shrink-0 rounded-full" />
-      <div className="flex min-w-0 flex-col group-data-[state=collapsed]/sidebar:sr-only">
-        <span className="truncate text-sm font-semibold">Tu restaurante</span>
-        <span className="text-sidebar-foreground/60 truncate text-xs">Ver mi restaurante</span>
-      </div>
-    </Link>
-  )
-}
-
 function TopbarActions() {
   return (
     <>
-      <LayoutPlaceholder label="Abierto / Cerrado" className="h-10 w-24 text-[0.625rem] sm:w-36 sm:text-xs" />
-      <LayoutPlaceholder label="Avisos" className="size-10 rounded-full text-[0.625rem]" />
-      <div className="hidden sm:block">
-        <ThemeToggle />
-      </div>
-      <LayoutPlaceholder label="Usuario" className="size-10 rounded-full text-[0.625rem]" />
+      <NoticesMenu />
+      <ThemeToggle />
+      <UserMenu />
     </>
   )
 }
@@ -58,7 +40,7 @@ export function ErpLayout({ children }: { children: ReactNode }) {
     <DashboardTemplate
       brand={{ title: 'MITAY', subtitle: 'Restaurantes', href: '/' }}
       navigation={erpNavigation}
-      sidebarFooter={<RestaurantCard />}
+      sidebarFooter={<RestaurantStatusCard />}
       topbarActions={<TopbarActions />}
     >
       {children}

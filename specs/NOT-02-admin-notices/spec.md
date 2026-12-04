@@ -2,7 +2,7 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | admin, erp | notifications | 3 · Operación en vivo, administración y directorio | FND-04, AUTH-03 |
+| 🟡 Campana del ERP lista (UI); falta `/notifications` y admin | admin, erp | notifications | 3 · Operación en vivo, administración y directorio | FND-04, AUTH-03 |
 
 ## Objetivo
 

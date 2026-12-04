@@ -6,6 +6,7 @@ import { Button } from '@mitay/ui/atoms/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
 import { ConfirmDialog } from '@mitay/ui/molecules/confirm-dialog'
 import type { AccountController } from '@/modules/identity/presentation/account/hooks/useAccount'
+import { SignOutConfirmDialog } from '@/modules/identity/presentation/shared/components/SignOutConfirmDialog'
 
 type SessionsSectionProps = {
   pendingAction: AccountController['pendingAction']
@@ -15,6 +16,7 @@ type SessionsSectionProps = {
 
 export function SessionsSection({ pendingAction, onSignOut, onSignOutEverywhere }: SessionsSectionProps) {
   const [isConfirming, setIsConfirming] = useState(false)
+  const [isConfirmingSignOut, setIsConfirmingSignOut] = useState(false)
   const isBusy = pendingAction !== null
   return (
     <Card>
@@ -22,7 +24,7 @@ export function SessionsSection({ pendingAction, onSignOut, onSignOutEverywhere 
         <CardTitle>Sesiones</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 sm:flex-row">
-        <Button variant="outline" color="neutral" disabled={isBusy} onClick={onSignOut}>
+        <Button variant="outline" color="neutral" disabled={isBusy} onClick={() => setIsConfirmingSignOut(true)}>
           {pendingAction === 'sign-out' ? <LoaderCircle aria-hidden className="animate-spin" /> : <LogOut aria-hidden />}
           {pendingAction === 'sign-out' ? 'Cerrando sesión…' : 'Cerrar sesión'}
         </Button>
@@ -35,6 +37,7 @@ export function SessionsSection({ pendingAction, onSignOut, onSignOutEverywhere 
           {pendingAction === 'sign-out-everywhere' ? 'Cerrando sesiones…' : 'Cerrar sesión en todos los dispositivos'}
         </Button>
       </CardContent>
+      <SignOutConfirmDialog open={isConfirmingSignOut} onOpenChange={setIsConfirmingSignOut} onConfirm={onSignOut} />
       <ConfirmDialog
         open={isConfirming}
         onOpenChange={setIsConfirming}

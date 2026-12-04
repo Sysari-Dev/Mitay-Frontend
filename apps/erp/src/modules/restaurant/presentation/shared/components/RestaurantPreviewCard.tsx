@@ -1,43 +1,14 @@
 'use client'
 
-import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { MapPin } from 'lucide-react'
-import { getBrandColorContrast } from '@mitay/core/restaurant'
-import { isOpenNow } from '@mitay/core/shared-kernel'
+import { getRestaurantOpenStatus } from '@mitay/core/restaurant'
 import { Card } from '@mitay/ui/atoms/card'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
 import { cn } from '@mitay/ui/lib/utils'
+import { getBrandStyle, getRestaurantInitials } from '@/modules/restaurant/presentation/shared/brandStyle'
 import type { RestaurantProfile } from '@/modules/restaurant/presentation/shared/fixtures/restaurantProfileFixture'
-
-type OpenStatus = 'open' | 'closed' | 'paused'
-
-const openStatusLabels: Record<OpenStatus, string> = {
-  open: 'Abierto ahora',
-  closed: 'Cerrado ahora',
-  paused: 'Cerrado temporalmente',
-}
-
-function getOpenStatus(profile: RestaurantProfile): OpenStatus {
-  if (!profile.isOpenManual) return 'paused'
-  return isOpenNow(profile.schedule, new Date()) ? 'open' : 'closed'
-}
-
-function getInitials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter((word) => word.length > 2)
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join('')
-}
-
-function getBrandStyle(brandColor: string): CSSProperties | undefined {
-  const contrast = getBrandColorContrast(brandColor)
-  if (!contrast) return undefined
-  const brandVariables = { '--brand-primary': brandColor, '--brand-primary-foreground': contrast.foreground }
-  return brandVariables as CSSProperties
-}
+import { getOpenStatusLabel, openStateDotClassNames } from '@/modules/restaurant/presentation/shared/openStatusLabel'
 
 function RestaurantPreviewCardSkeleton() {
   return (
@@ -57,7 +28,7 @@ function RestaurantPreviewCardSkeleton() {
 
 export function RestaurantPreviewCard({ profile }: { profile?: RestaurantProfile }) {
   if (!profile) return <RestaurantPreviewCardSkeleton />
-  const status = getOpenStatus(profile)
+  const status = getRestaurantOpenStatus(profile, new Date())
   return (
     <Card style={getBrandStyle(profile.brandColor)} className="overflow-hidden">
       <div className="bg-brand/15 relative h-24">
@@ -70,7 +41,7 @@ export function RestaurantPreviewCard({ profile }: { profile?: RestaurantProfile
           {profile.logoUrl ? (
             <Image src={profile.logoUrl} alt={`Logo de ${profile.tradeName}`} fill unoptimized sizes="64px" className="object-cover" />
           ) : (
-            getInitials(profile.tradeName)
+            getRestaurantInitials(profile.tradeName)
           )}
         </div>
         <div className="flex flex-col gap-0.5">
@@ -81,14 +52,14 @@ export function RestaurantPreviewCard({ profile }: { profile?: RestaurantProfile
           <span
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
-              status === 'open' ? 'bg-success/15' : 'bg-muted',
+              status.state === 'open' ? 'bg-success/15' : 'bg-muted',
             )}
           >
             <span
               aria-hidden
-              className={cn('size-2 rounded-full', status === 'open' ? 'bg-success' : 'bg-muted-foreground')}
+              className={cn('size-2 rounded-full', openStateDotClassNames[status.state])}
             />
-            {openStatusLabels[status]}
+            {getOpenStatusLabel(status)}
           </span>
           <span className="text-muted-foreground inline-flex items-center gap-1">
             <MapPin aria-hidden className="size-3.5" />

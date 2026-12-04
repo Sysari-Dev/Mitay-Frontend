@@ -10,7 +10,8 @@
     "./catalog": "./src/catalog/index.ts",
     "./campaigns": "./src/campaigns/index.ts",
     "./identity": "./src/identity/index.ts",
-    "./analytics": "./src/analytics/index.ts"
+    "./analytics": "./src/analytics/index.ts",
+    "./notifications": "./src/notifications/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
