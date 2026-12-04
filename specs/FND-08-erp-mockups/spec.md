@@ -81,6 +81,7 @@ Elementos globales en la topbar del shell (FND-04): interruptor abierto/cerrado 
 - [x] Bloque 12 · Inicio (`/`): saludo con estado del local, gráfico de pedidos iniciados de los últimos 30 días (barras CSS) y accesos a Mi carta y Campañas. Nuevos: módulo `core/analytics` y `readRequestTime` en `apps/erp/src/shared/server` (ver [REST-05](../REST-05-metrics/spec.md)).
 - [x] Logo oficial: versiones SVG `sm`, `md` y `xl` en `packages/ui/src/assets/brand/`, componente `Logo` en `@mitay/ui` (usado por `AppBrand`) e íconos de las tres apps (`favicon.ico`, `icon.svg`, `apple-icon.png`). Guía en [ui.md](../../docs/guides/ui.md#logo).
 - [x] Sidebar: hover en coral suave (`sidebar-accent`) e ítem activo relleno en terracota (`sidebar-primary` + `sidebar-primary-foreground`, contraste AA), sin morado ni sombra. Se probó un sidebar flotante y se descartó: el sidebar sigue fijo.
+- [x] `ThemeToggle` como interruptor (`role="switch"`) con sol y luna y una perilla que se desliza, en lugar del botón "Modo oscuro"; lo usan las tres apps.
 - [x] Título de pestaña fijo por app, sin la ruta: `Mitay | Restaurante` (erp), `Mitay | Admin` (admin), `Mitay` (web).
 - [ ] Pendiente para alta fidelidad: `sheet` de FND-03 para el menú móvil.
 
