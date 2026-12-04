@@ -4,7 +4,7 @@ import { themeScript } from '@mitay/ui/lib/theme'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'MITAY Admin | Sysari',
+  title: 'Mitay | Admin',
   description: 'Panel interno de Sysari.',
 }
 

@@ -4,7 +4,7 @@ import { themeScript } from '@mitay/ui/lib/theme'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'MITAY | Restaurantes y delivery en Abancay',
+  title: 'Mitay',
   description: 'Descubre restaurantes en Abancay y pide directo por WhatsApp.',
 }
 

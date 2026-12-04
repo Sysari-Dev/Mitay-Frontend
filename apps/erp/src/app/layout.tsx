@@ -4,10 +4,7 @@ import { themeScript } from '@mitay/ui/lib/theme'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: {
-    default: 'MITAY Panel | Restaurantes',
-    template: '%s | MITAY Panel',
-  },
+  title: 'Mitay | Restaurante',
   description: 'Panel de gestión para restaurantes en MITAY.',
 }
 
