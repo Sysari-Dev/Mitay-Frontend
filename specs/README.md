@@ -41,7 +41,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 
 | Código | Tarea | Apps | Estado | Depende de |
 |---|---|---|---|---|
-| [AUTH-01](AUTH-01-login-register/spec.md) | Registro e inicio de sesión | erp, admin | 🟡 Login, registro y verificación de correo del ERP listos (UI) | FND-03, FND-05, AUTH-03 |
+| [AUTH-01](AUTH-01-login-register/spec.md) | Registro e inicio de sesión | erp, admin | 🟡 Login, registro y verificación del ERP y login del admin listos (UI) | FND-03, FND-05, AUTH-03 |
 | [AUTH-02](AUTH-02-google-login/spec.md) | Autenticación con Google | erp | ⬜ Pendiente | AUTH-01 |
 | [AUTH-03](AUTH-03-sessions/spec.md) | Gestión de sesiones y roles | erp, admin | ⬜ Pendiente | FND-05 |
 | [AUTH-04](AUTH-04-password-management/spec.md) | Gestión de contraseñas y Mi cuenta | erp, admin | 🟡 Mi cuenta lista; falta recuperación | AUTH-01 |

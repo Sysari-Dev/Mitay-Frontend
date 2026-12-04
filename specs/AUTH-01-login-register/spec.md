@@ -2,7 +2,7 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| 🟡 Login y registro del ERP con UI lista; falta admin y backend | erp, admin | identity | 1 · Acceso y presencia pública | FND-03, FND-05, AUTH-03 |
+| 🟡 Login, registro y verificación del ERP y login del admin con UI lista; falta backend | erp, admin | identity | 1 · Acceso y presencia pública | FND-03, FND-05, AUTH-03 |
 
 ## Objetivo
 
@@ -11,7 +11,7 @@ Que un restaurante cree su cuenta e ingrese al ERP con correo y contraseña, y q
 ## Rutas y pantallas
 
 - erp: `/login` → `LoginView`, `/register` → `RegisterView`, `/verify-email?email=` → `VerifyEmailView`
-- admin: `/login` → `LoginView` (sin registro: las cuentas admin se crean internamente)
+- admin: `/q7x2m9k4` → `LoginView` (ruta difícil de adivinar; `/login` no existe y da 404). Sin registro ni recuperación: las cuentas admin se crean internamente
 
 ## Criterios de aceptación
 
@@ -30,12 +30,14 @@ Que un restaurante cree su cuenta e ingrese al ERP con correo y contraseña, y q
 
 ## Avance
 
-- [x] Login del ERP maquetado (`/login`, fuera de `(dashboard)`): panel de marca sobrio (terracota profundo, anillos finos, titular y tres beneficios; en móvil, franja de cabecera), compartido con el registro en `presentation/shared/components/AuthLayout`, formulario con correo y contraseña, mostrar/ocultar contraseña, "¿Olvidaste tu contraseña?", "Continuar con Google" (simulado) y enlace a registro. Validación con `loginSchema` (`core/identity`): correo válido y contraseña obligatoria; la fuerza de la contraseña solo se exige al registrarse. Ingreso simulado (1,1 s, "Ingresando…") que lleva a `/`. Con `?state=error` en desarrollo simula "Correo o contraseña incorrectos" y devuelve el foco a la contraseña. El panel de marca usa colores fijos (`presentation/shared/brandPanel.ts`) para verse igual en tema oscuro.
+- [x] Login del ERP maquetado (`/login`, fuera de `(dashboard)`): panel de marca coral vivo y minimalista (degradado coral con un brillo cálido y dos círculos, titular, tarjeta estática de "Nuevo pedido por WhatsApp" y tres beneficios cortos; en tema oscuro pasa a negro AMOLED con un brillo coral intenso; en móvil, franja de cabecera), compartido con el registro en `presentation/shared/components/AuthLayout`, formulario con correo y contraseña, mostrar/ocultar contraseña, "¿Olvidaste tu contraseña?", "Continuar con Google" (simulado) y enlace a registro. Validación con `loginSchema` (`core/identity`): correo válido y contraseña obligatoria; la fuerza de la contraseña solo se exige al registrarse. Ingreso simulado (1,1 s, "Ingresando…") que lleva a `/`. Con `?state=error` en desarrollo simula "Correo o contraseña incorrectos" y devuelve el foco a la contraseña. El panel de marca usa colores fijos propios con una variante para tema oscuro (`presentation/shared/brandPanel.ts`).
 - [x] La web (`Soy restaurante`, `Ingresar al panel`) lleva a `${NEXT_PUBLIC_ERP_URL}/login`.
 - [x] Registro del ERP maquetado (`/register`) según el contrato acordado con backend: 2 pasos con indicador de 3 etapas (Tu restaurante · Tu cuenta · Verifica tu correo), validación por paso (`registerSchema`, `REGISTER_STEP_FIELDS`) con foco al primer campo inválido y datos que se conservan al volver. "Crear mi restaurante" arma el payload con `toRestaurantRegistrationRequest`, simula 1,3 s y lleva a `/verify-email?email=` con `replace` (no se vuelve al formulario con "Atrás"; si se vuelve a abrir `/register`, aparece limpio). Distritos desde `shared/fixtures/districtOptionsFixture`.
 - [x] Verificación del correo (`/verify-email`): muestra el correo completo, campo de código numérico (`autoComplete="one-time-code"`, solo dígitos), "Verificar y entrar" que simula 1,1 s y entra a `/` con sesión. "Reenviar código" se habilita a los 60 s, avisa en una región `aria-live` y devuelve el foco al código.
 - [x] Estados simulados en desarrollo: `/register?state=error` (RUC ya registrado → paso 1), `/register?state=email-taken` (correo ya registrado → paso 2), `/verify-email?state=error` (código incorrecto), `/verify-email?state=expired` (código vencido), `/login?state=unverified` (correo sin verificar → `/verify-email`).
-- [ ] `/forgot-password` y login del admin.
+- [x] Login del admin maquetado en `/q7x2m9k4`: minimalista, formulario centrado en una tarjeta con logo, "MITAY Admin" y aviso de acceso restringido; solo correo y contraseña (sin "¿Olvidaste tu contraseña?", Google ni registro). Validación con `loginSchema`; ingreso simulado (1,1 s) que lleva a `/`. Con `?state=error` en desarrollo simula "Correo o contraseña incorrectos", borra la contraseña y devuelve el foco ahí. Toda la app admin lleva `robots: noindex, nofollow`. Se agregaron a `admin` `react-hook-form`, `@hookform/resolvers` y `zod` (ya estaban en el catalog).
+- [ ] `/forgot-password` del ERP.
+- [ ] Proteger las rutas del admin con sesión y rol `admin` (AUTH-03): hoy `/` del admin se abre sin ingresar. La ruta oculta no es una medida de seguridad por sí sola; el backend debe limitar intentos y registrar los accesos.
 
 ## Modelo de cuenta (acordado con backend, MVP)
 

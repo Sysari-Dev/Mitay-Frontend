@@ -6,6 +6,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Mitay | Admin',
   description: 'Panel interno de Sysari.',
+  robots: { index: false, follow: false },
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

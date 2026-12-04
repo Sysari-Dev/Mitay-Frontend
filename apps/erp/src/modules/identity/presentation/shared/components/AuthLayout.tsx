@@ -2,18 +2,21 @@ import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Logo } from '@mitay/ui/atoms/logo'
 import { ThemeToggle } from '@mitay/ui/molecules/theme-toggle'
-import { brandPanelStyle } from '@/modules/identity/presentation/shared/brandPanel'
+import { cn } from '@mitay/ui/lib/utils'
+import { brandPanelClassName } from '@/modules/identity/presentation/shared/brandPanel'
 import { AuthShowcasePanel } from '@/modules/identity/presentation/shared/components/AuthShowcasePanel'
 import { WEB_URL } from '@/shared/config/webUrl'
 
 function MobileBrandBand() {
   return (
     <div
-      style={brandPanelStyle}
-      className="from-(--panel-deep) to-(--panel-base) text-(--panel-ink) relative overflow-hidden bg-linear-to-br px-6 py-6 lg:hidden"
+      className={cn(
+        brandPanelClassName,
+        'from-(--panel-deep) to-(--panel-base) text-(--panel-ink) relative overflow-hidden bg-linear-to-br px-6 py-6 lg:hidden',
+      )}
     >
-      <span aria-hidden className="border-(--panel-ink)/10 absolute -top-24 -right-24 size-64 rounded-full border" />
-      <span aria-hidden className="border-(--panel-ink)/10 absolute -top-12 -right-12 size-40 rounded-full border" />
+      <span aria-hidden className="bg-(--panel-glow)/45 dark:bg-(--panel-glow)/80 absolute -top-20 -right-16 size-56 rounded-full blur-2xl" />
+      <span aria-hidden className="bg-(--panel-ink)/8 absolute -top-16 -right-20 size-40 rounded-full" />
       <div className="relative flex items-center gap-3">
         <Logo variant="sm" className="size-9 rounded-lg" />
         <span className="font-heading font-bold tracking-wide">MITAY</span>
