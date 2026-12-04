@@ -26,7 +26,14 @@ Recuperar el acceso por correo, cambiar la contraseña con la sesión activa y a
 - [x] Eliminar cuenta: borra todos los datos (restaurante, carta, campañas, métricas y acceso); exige escribir **ELIMINAR**; no se puede deshacer
 - [x] Estados de carga y error (`?state=`); vista previa de cuenta Google con `?provider=google` (solo desarrollo)
 
-### Recuperación de acceso · ⬜ Pendiente
+### Mi cuenta del admin (`/account` en admin) · 🔵 UI lista
+
+- [x] Datos de la cuenta, solo lectura: nombre, correo y rol (Administrador). Para cambiarlos se pide a otro administrador de Sysari (las cuentas admin se crean internamente)
+- [x] Cambio de contraseña igual que en el ERP (actual + nueva + confirmación, requisitos en vivo); `?state=error` en desarrollo simula "La contraseña actual no es correcta" con foco en ese campo
+- [x] Sin plan, eliminar cuenta ni Google: no aplican al equipo de Sysari. Cerrar sesión está en el menú de usuario de la barra superior
+- [ ] `PasswordChecklist` está duplicado en erp y admin: depende de `@mitay/core`, así que no puede ir a `@mitay/ui`. Si aparece una tercera copia, pasar a `@mitay/ui` una versión que reciba los requisitos ya evaluados
+
+### Recuperación de acceso · ⏸ En espera del flujo del backend
 
 - [ ] Solicitud por correo con mensaje neutro (no revela si el correo existe)
 - [ ] Enlace temporal: si expiró, mensaje claro y opción de pedir otro

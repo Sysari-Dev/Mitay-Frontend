@@ -95,7 +95,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | 2026-12-04 | Admin del MVP: Restaurantes, Clientes, Ciudades, Avisos, Métricas y Mi cuenta | Planes y Publicidad (ADM-03) y Registro de actividad (ADM-05) salen del MVP; "Clientes" son solo los de la app. Ver [FND-04](FND-04-app-shell/spec.md) |
 | 2026-11-30 | Sin datos personales del cliente fuera de WhatsApp | El ERP no muestra nombre, teléfono ni ubicación; el admin usa ID anónimo y distrito. Ver [ADM-04](ADM-04-conversions/spec.md) |
 
-**Siguiente tarea sugerida:** completar el acceso del ERP (FND-08): `/forgot-password` y `/reset-password`, y luego el onboarding. El contrato del registro con backend ya está en AUTH-01.
+**Siguiente tarea sugerida:** maquetar las pantallas del admin (Ciudades, Restaurantes, Clientes, Avisos, Métricas). La recuperación de contraseña espera el flujo del backend. El contrato del registro con backend ya está en AUTH-01.
 
 ## Decisiones pendientes con backend
 
