@@ -1,17 +1,15 @@
 'use client'
 
-import { Controller, useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import type { RestaurantProfileFormInput } from '@mitay/core/restaurant'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
 import { Input } from '@mitay/ui/atoms/input'
-import { Select } from '@mitay/ui/atoms/select'
 import { FormField } from '@mitay/ui/molecules/form-field'
-import { abancayDistrictsFixture } from '@/shared/fixtures/districtOptionsFixture'
-
-const districtOptions = abancayDistrictsFixture.map((district) => ({ value: district.id, label: district.name }))
+import { ServiceAreaFields } from '@/shared/components/ServiceAreaFields'
+import { serviceAreaFixture } from '@/shared/fixtures/serviceAreaFixture'
 
 export function LocationFieldsSection() {
-  const { control: formControl, register, formState } = useFormContext<RestaurantProfileFormInput>()
+  const { register, formState } = useFormContext<RestaurantProfileFormInput>()
   return (
     <Card>
       <CardHeader>
@@ -20,33 +18,12 @@ export function LocationFieldsSection() {
           <CardDescription>Desde aquí se calcula hasta dónde llegan tus envíos.</CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="grid gap-5 sm:grid-cols-2">
-        <FormField label="Distrito" error={formState.errors.districtId?.message}>
-          {(control) => (
-            <Controller
-              control={formControl}
-              name="districtId"
-              render={({ field }) => (
-                <Select
-                  {...control}
-                  ref={field.ref}
-                  name={field.name}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  onBlur={field.onBlur}
-                  disabled={field.disabled}
-                  options={districtOptions}
-                  placeholder="Elige tu distrito"
-                />
-              )}
-            />
-          )}
-        </FormField>
+      <CardContent className="flex flex-col gap-5">
+        <ServiceAreaFields area={serviceAreaFixture} />
         <FormField
           label="Dirección"
           hint="Incluye una referencia para que te encuentren fácil."
           error={formState.errors.addressLine?.message}
-          className="sm:col-span-2"
         >
           {(control) => (
             <Input

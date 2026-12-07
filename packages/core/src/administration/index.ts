@@ -22,6 +22,7 @@ export {
   addRegion,
   buildZoneTree,
   countAvailableDistricts,
+  toServiceArea,
   createDistrictFormSchema,
   createZoneFormSchema,
   districtCenterSchema,

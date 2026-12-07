@@ -7,6 +7,8 @@ export const registerRestaurantStepSchema = z.object({
   ruc: restaurantProfileSchema.shape.ruc,
   businessName: restaurantProfileSchema.shape.businessName,
   tradeName: restaurantProfileSchema.shape.tradeName,
+  regionId: restaurantProfileSchema.shape.regionId,
+  provinceId: restaurantProfileSchema.shape.provinceId,
   districtId: restaurantProfileSchema.shape.districtId,
   addressLine: restaurantProfileSchema.shape.addressLine,
   whatsappPhone: peruvianMobileSchema,

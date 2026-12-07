@@ -20,6 +20,23 @@ export {
   rucSchema,
 } from './validation'
 export {
+  EMPTY_SERVICE_AREA_SELECTION,
+  findServiceAreaSelection,
+  getDistrictOptions,
+  getInitialServiceAreaSelection,
+  getProvinceOptions,
+  getRegionOptions,
+  isConsistentServiceAreaSelection,
+  selectProvince,
+  selectRegion,
+  serviceAreaSelectionSchema,
+  type ServiceArea,
+  type ServiceAreaDistrict,
+  type ServiceAreaProvince,
+  type ServiceAreaRegion,
+  type ServiceAreaSelection,
+} from './serviceArea'
+export {
   formatMegabytes,
   IMAGE_ACCEPTED_TYPES,
   megabytesToBytes,

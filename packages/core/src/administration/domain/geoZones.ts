@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { GeoPoint } from '../../shared-kernel/geo'
+import type { ServiceArea } from '../../shared-kernel/serviceArea'
 import { latitudeSchema, longitudeSchema, requiredTextSchema } from '../../shared-kernel/validation'
 
 export type ZoneLevel = 'region' | 'province' | 'district'
@@ -93,6 +94,18 @@ export function isDistrictAvailable(zones: GeoZones, district: GeoDistrict): boo
 
 export function countAvailableDistricts(zones: GeoZones): number {
   return zones.districts.filter((district) => isDistrictAvailable(zones, district)).length
+}
+
+export function toServiceArea(zones: GeoZones): ServiceArea {
+  const districts = zones.districts.filter((district) => isDistrictAvailable(zones, district))
+  const provinceIds = new Set(districts.map((district) => district.provinceId))
+  const provinces = zones.provinces.filter((province) => provinceIds.has(province.id))
+  const regionIds = new Set(provinces.map((province) => province.regionId))
+  return {
+    regions: zones.regions.filter((region) => regionIds.has(region.id)).map(({ id, name }) => ({ id, name })),
+    provinces: provinces.map(({ id, regionId, name }) => ({ id, regionId, name })),
+    districts: districts.map(({ id, provinceId, name, center }) => ({ id, provinceId, name, center })),
+  }
 }
 
 function normalizeForSearch(text: string): string {

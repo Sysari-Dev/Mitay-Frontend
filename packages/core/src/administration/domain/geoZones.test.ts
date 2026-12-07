@@ -13,6 +13,7 @@ import {
   moveDistrictCenter,
   needsZoneDeactivationConfirmation,
   setZoneActive,
+  toServiceArea,
   type GeoDistrict,
   type GeoZones,
 } from './geoZones'
@@ -61,6 +62,15 @@ describe('isDistrictAvailable', () => {
 
   it('counts only available districts', () => {
     expect(countAvailableDistricts(zones)).toBe(2)
+  })
+})
+
+describe('toServiceArea', () => {
+  it('keeps only available districts and their ancestors', () => {
+    const area = toServiceArea(zones)
+    expect(area.regions).toEqual([{ id: 'apurimac', name: 'Apurímac' }])
+    expect(area.provinces).toEqual([{ id: 'abancay', regionId: 'apurimac', name: 'Abancay' }])
+    expect(area.districts.map((item) => item.id)).toEqual(['tamburco', 'abancay-district'])
   })
 })
 

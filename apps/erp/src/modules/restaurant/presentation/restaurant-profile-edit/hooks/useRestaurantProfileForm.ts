@@ -8,6 +8,8 @@ import {
   type RestaurantProfileFormInput,
   type RestaurantProfileFormValues,
 } from '@mitay/core/restaurant'
+import { getInitialServiceAreaSelection } from '@mitay/core/shared-kernel'
+import { serviceAreaFixture } from '@/shared/fixtures/serviceAreaFixture'
 import {
   restaurantProfileFixture,
   type RestaurantProfile,
@@ -23,7 +25,7 @@ function toFormInput(profile: RestaurantProfile): RestaurantProfileFormInput {
     slogan: profile.slogan ?? '',
     whatsappPhone: profile.whatsappPhone,
     contactPhone: profile.contactPhone ?? '',
-    districtId: profile.district.id,
+    ...getInitialServiceAreaSelection(serviceAreaFixture, profile.district.id),
     addressLine: profile.addressLine,
   }
 }

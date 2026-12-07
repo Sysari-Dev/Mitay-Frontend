@@ -17,6 +17,8 @@ import {
   type RestaurantRegistrationRequest,
   type RestaurantRegistrationResult,
 } from '@mitay/core/identity'
+import { getInitialServiceAreaSelection } from '@mitay/core/shared-kernel'
+import { serviceAreaFixture } from '@/shared/fixtures/serviceAreaFixture'
 import { buildVerifyEmailPath } from '@/modules/identity/presentation/shared/verifyEmailPath'
 
 const SIMULATED_REQUEST_MS = 1300
@@ -35,7 +37,7 @@ const DEFAULT_VALUES: RegisterFormInput = {
   ruc: '',
   businessName: '',
   tradeName: '',
-  districtId: '',
+  ...getInitialServiceAreaSelection(serviceAreaFixture),
   addressLine: '',
   whatsappPhone: '',
   ownerFullName: '',

@@ -1,16 +1,14 @@
 'use client'
 
-import { Controller, useFormContext } from 'react-hook-form'
+import { useFormContext } from 'react-hook-form'
 import type { RegisterFormInput } from '@mitay/core/identity'
 import { Input } from '@mitay/ui/atoms/input'
-import { Select } from '@mitay/ui/atoms/select'
 import { FormField } from '@mitay/ui/molecules/form-field'
-import { abancayDistrictsFixture } from '@/shared/fixtures/districtOptionsFixture'
-
-const districtOptions = abancayDistrictsFixture.map((district) => ({ value: district.id, label: district.name }))
+import { ServiceAreaFields } from '@/shared/components/ServiceAreaFields'
+import { serviceAreaFixture } from '@/shared/fixtures/serviceAreaFixture'
 
 export function RestaurantStepFields() {
-  const { register, control, formState } = useFormContext<RegisterFormInput>()
+  const { register, formState } = useFormContext<RegisterFormInput>()
   const { errors } = formState
 
   return (
@@ -32,26 +30,7 @@ export function RestaurantStepFields() {
       <FormField label="Nombre de tu restaurante" hint="Es el nombre que verán tus clientes." error={errors.tradeName?.message}>
         {(fieldControl) => <Input {...fieldControl} {...register('tradeName')} autoComplete="off" placeholder="Picantería Doña Juana" />}
       </FormField>
-      <FormField label="Distrito" hint="Por ahora MITAY funciona en la provincia de Abancay." error={errors.districtId?.message}>
-        {(fieldControl) => (
-          <Controller
-            control={control}
-            name="districtId"
-            render={({ field }) => (
-              <Select
-                {...fieldControl}
-                ref={field.ref}
-                name={field.name}
-                value={field.value}
-                onValueChange={field.onChange}
-                onBlur={field.onBlur}
-                options={districtOptions}
-                placeholder="Elige tu distrito"
-              />
-            )}
-          />
-        )}
-      </FormField>
+      <ServiceAreaFields area={serviceAreaFixture} />
       <FormField label="Dirección" hint="Incluye una referencia para que te encuentren fácil." error={errors.addressLine?.message}>
         {(fieldControl) => (
           <Input

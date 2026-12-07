@@ -11,6 +11,8 @@ const valid: RegisterFormInput = {
   ruc: '20601234565',
   businessName: 'Inversiones Gastronómicas Doña Juana S.A.C.',
   tradeName: 'Picantería Doña Juana',
+  regionId: 'region-03',
+  provinceId: 'province-0301',
   districtId: 'district-030101',
   addressLine: 'Jr. Arequipa 123, frente al mercado',
   whatsappPhone: '987 654 321',
@@ -36,6 +38,8 @@ describe('registerSchema', () => {
 
   it('validates the restaurant step', () => {
     expect(errorFor({ ruc: '20601234560' }, 'ruc')).toBe('Este RUC no es válido. Revisa los dígitos')
+    expect(errorFor({ regionId: '' }, 'regionId')).toBe('Elige la región')
+    expect(errorFor({ provinceId: '' }, 'provinceId')).toBe('Elige la provincia')
     expect(errorFor({ districtId: '' }, 'districtId')).toBe('Elige el distrito')
     expect(errorFor({ addressLine: '' }, 'addressLine')).toBe('Ingresa la dirección')
   })

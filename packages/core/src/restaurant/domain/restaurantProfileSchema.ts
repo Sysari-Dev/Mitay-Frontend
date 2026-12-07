@@ -7,6 +7,7 @@ import {
   requiredTextSchema,
   rucSchema,
 } from '../../shared-kernel/validation'
+import { serviceAreaSelectionSchema } from '../../shared-kernel/serviceArea'
 
 export const RESTAURANT_SLOGAN_MAX_LENGTH = 255
 
@@ -17,7 +18,7 @@ export const restaurantProfileSchema = z.object({
   slogan: optionalTextSchema({ max: RESTAURANT_SLOGAN_MAX_LENGTH }),
   whatsappPhone: peruvianMobileSchema,
   contactPhone: optionalPhoneSchema,
-  districtId: z.string().min(1, 'Elige el distrito'),
+  ...serviceAreaSelectionSchema.shape,
   addressLine: addressSchema,
 })
 

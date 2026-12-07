@@ -48,4 +48,4 @@ Tablas `geo.REGION`, `geo.PROVINCE`, `geo.DISTRICT`. Falta que el backend devuel
 | POST | `/admin/geo/regions` | `{ ubigeoCode, name }`; 409 si el código existe |
 | POST | `/admin/geo/provinces` | `{ regionId, ubigeoCode, name }` |
 | POST | `/admin/geo/districts` | `{ provinceId, ubigeoCode, name, centerLat, centerLng }` |
-| GET | `/public/geo/districts` | Para la app y el registro: solo distritos disponibles |
+| GET | `/public/geo/service-area` | Para la app, el registro y Editar perfil: `{ regions, provinces, districts }` solo con distritos disponibles y sus padres (forma `ServiceArea`, ver `toServiceArea`) |
