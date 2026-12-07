@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   announcementFormSchema,
+  canWithdrawAnnouncement,
   countAnnouncementsByAudience,
   getReadShare,
   searchAnnouncements,
   toAnnouncementRequest,
+  withdrawAnnouncement,
   type Announcement,
   type AnnouncementFormInput,
 } from './announcement'
@@ -35,6 +37,7 @@ function announcement(id: string, sentAt: string, overrides: Partial<Announcemen
     sentAt,
     recipientCount: 10,
     readCount: 4,
+    withdrawnAt: null,
     ...overrides,
   }
 }
@@ -98,6 +101,24 @@ describe('searchAnnouncements', () => {
 
   it('counts by audience', () => {
     expect(countAnnouncementsByAudience(list)).toEqual({ all: 2, broadcast: 1, direct: 1 })
+  })
+})
+
+describe('withdrawAnnouncement', () => {
+  const sent = announcement('sent', '2026-12-01T10:00:00.000Z')
+
+  it('marks a manual notice as withdrawn without touching the original', () => {
+    expect(withdrawAnnouncement(sent, '2026-12-07T15:00:00.000Z').withdrawnAt).toBe('2026-12-07T15:00:00.000Z')
+    expect(sent.withdrawnAt).toBeNull()
+  })
+
+  it('does not withdraw automatic or already withdrawn notices', () => {
+    const automatic = announcement('system', '2026-12-01T10:00:00.000Z', { origin: 'system' })
+    const withdrawn = announcement('gone', '2026-12-01T10:00:00.000Z', { withdrawnAt: '2026-12-02T10:00:00.000Z' })
+    expect(canWithdrawAnnouncement(sent)).toBe(true)
+    expect(canWithdrawAnnouncement(automatic)).toBe(false)
+    expect(canWithdrawAnnouncement(withdrawn)).toBe(false)
+    expect(() => withdrawAnnouncement(automatic, '2026-12-07T15:00:00.000Z')).toThrow()
   })
 })
 

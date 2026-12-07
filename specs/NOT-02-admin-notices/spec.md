@@ -21,6 +21,7 @@ Que Sysari envíe avisos a los restaurantes y que estos los lean en la campana d
 - [x] Marcas "Importante" y "Automático" (avisos que envía el sistema, como la suspensión)
 - [x] Búsqueda por título, mensaje o restaurante y filtro Todos · Masivos · A un restaurante con conteos
 - [x] Botón "Nuevo aviso"; mensaje de éxito al volver de enviar
+- [x] **Retirar** un aviso enviado por error: confirmación que dice a cuántos les desaparece y cuántos ya lo leyeron; sale de la campana de todos los restaurantes (leído o no) y queda en el historial tachado como "Retirado" con fecha. No se borra ni se edita: si era un error de texto, se retira y se envía uno corregido. Los automáticos no se retiran a mano (`canWithdrawAnnouncement`, `withdrawAnnouncement`)
 - [x] Estados de carga, vacío (con "Escribir el primer aviso"), sin resultados y error (`?state=`)
 
 ### Admin · nuevo aviso (`/announcements/new`)
@@ -41,7 +42,7 @@ Que Sysari envíe avisos a los restaurantes y que estos los lean en la campana d
 ### Automáticos
 
 - Suspender o reactivar un restaurante (ADM-01) genera un aviso `origin: 'system'` con el motivo; lo envía el backend, no se redacta aquí.
-- Fuera del MVP: destinatarios por zona o plan, programar envío, editar o retirar un aviso enviado, avisos a clientes de la app.
+- Fuera del MVP: destinatarios por zona o plan, programar envío, editar un aviso enviado, avisos a clientes de la app.
 
 ## Cómo
 
@@ -52,7 +53,8 @@ Que Sysari envíe avisos a los restaurantes y que estos los lean en la campana d
 
 | Método | Ruta | Uso |
 |---|---|---|
-| GET | `/admin/announcements` | Historial: `Announcement` con `audience`, `origin`, `recipientCount`, `readCount` |
+| GET | `/admin/announcements` | Historial: `Announcement` con `audience`, `origin`, `recipientCount`, `readCount`, `withdrawnAt` |
+| PATCH | `/admin/announcements/:id/withdraw` | Retira el aviso; 409 si es automático o ya estaba retirado |
 | POST | `/admin/announcements` | `AnnouncementRequest`: `{ audience: { kind: 'all' } \| { kind: 'restaurant', restaurantId }, level, title, message, linkUrl \| null }` |
-| GET | `/notifications` | Avisos del restaurante (`Notice` con `linkUrl` opcional) |
+| GET | `/notifications` | Avisos del restaurante (`Notice` con `linkUrl` opcional); no devuelve los retirados |
 | PATCH | `/notifications/:id/read` | Marca como leído |

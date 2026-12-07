@@ -29,6 +29,7 @@ export const announcementsFixture: Announcement[] = [
     sentAt: '2026-12-04T15:10:00.000Z',
     recipientCount: 1,
     readCount: 1,
+    withdrawnAt: null,
   },
   {
     id: 'ann-005',
@@ -42,6 +43,7 @@ export const announcementsFixture: Announcement[] = [
     sentAt: '2026-12-03T17:45:00.000Z',
     recipientCount: 1,
     readCount: 0,
+    withdrawnAt: null,
   },
   {
     id: 'ann-004',
@@ -54,6 +56,7 @@ export const announcementsFixture: Announcement[] = [
     sentAt: '2026-12-01T13:00:00.000Z',
     recipientCount: 7,
     readCount: 6,
+    withdrawnAt: null,
   },
   {
     id: 'ann-003',
@@ -66,6 +69,7 @@ export const announcementsFixture: Announcement[] = [
     sentAt: '2026-11-26T15:30:00.000Z',
     recipientCount: 6,
     readCount: 4,
+    withdrawnAt: null,
   },
   {
     id: 'ann-002',
@@ -78,6 +82,20 @@ export const announcementsFixture: Announcement[] = [
     sentAt: '2026-11-20T22:00:00.000Z',
     recipientCount: 6,
     readCount: 3,
+    withdrawnAt: null,
+  },
+  {
+    id: 'ann-0015',
+    title: 'Mantenimiento el sábado de 2:00 a 4:00 a. m.',
+    message: 'El panel puede estar lento por unos minutos. Tus clientes seguirán viendo tu carta con normalidad.',
+    level: 'alert',
+    linkUrl: null,
+    audience: { kind: 'all' },
+    origin: 'manual',
+    sentAt: '2026-11-20T21:40:00.000Z',
+    recipientCount: 6,
+    readCount: 1,
+    withdrawnAt: '2026-11-20T21:55:00.000Z',
   },
   {
     id: 'ann-001',
@@ -90,5 +108,6 @@ export const announcementsFixture: Announcement[] = [
     sentAt: '2026-11-18T12:20:00.000Z',
     recipientCount: 1,
     readCount: 1,
+    withdrawnAt: null,
   },
 ]

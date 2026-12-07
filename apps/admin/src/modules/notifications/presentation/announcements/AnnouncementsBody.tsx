@@ -12,6 +12,9 @@ type AnnouncementsBodyProps = {
 }
 
 export function AnnouncementsBody({ list, sentMessage }: AnnouncementsBodyProps) {
+  const statusMessage = list?.lastWithdrawnTitle
+    ? `Aviso «${list.lastWithdrawnTitle}» retirado. Ya no aparece en la campana de los restaurantes.`
+    : sentMessage
   return (
     <div aria-busy={!list} className="flex flex-col gap-6">
       {!list && (
@@ -38,10 +41,10 @@ export function AnnouncementsBody({ list, sentMessage }: AnnouncementsBodyProps)
         )}
       </header>
       <p role="status" className="empty:hidden">
-        {sentMessage && (
+        {statusMessage && (
           <span className="border-success/30 bg-success/10 flex items-start gap-2 rounded-lg border px-4 py-3 text-sm">
             <CircleCheck aria-hidden className="text-success mt-0.5 size-4 shrink-0" />
-            {sentMessage}
+            {statusMessage}
           </span>
         )}
       </p>

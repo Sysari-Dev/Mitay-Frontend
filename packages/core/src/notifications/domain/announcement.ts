@@ -17,6 +17,7 @@ export type Announcement = {
   sentAt: string
   recipientCount: number
   readCount: number
+  withdrawnAt: string | null
 }
 
 export type AnnouncementAudienceFilter = 'all' | 'broadcast' | 'direct'
@@ -108,6 +109,15 @@ export function searchAnnouncements(announcements: Announcement[], search: Annou
 export function countAnnouncementsByAudience(announcements: Announcement[]): Record<AnnouncementAudienceFilter, number> {
   const broadcast = announcements.filter((announcement) => announcement.audience.kind === 'all').length
   return { all: announcements.length, broadcast, direct: announcements.length - broadcast }
+}
+
+export function canWithdrawAnnouncement(announcement: Pick<Announcement, 'origin' | 'withdrawnAt'>): boolean {
+  return announcement.origin === 'manual' && announcement.withdrawnAt === null
+}
+
+export function withdrawAnnouncement(announcement: Announcement, withdrawnAt: string): Announcement {
+  if (!canWithdrawAnnouncement(announcement)) throw new Error('ANNOUNCEMENT_NOT_WITHDRAWABLE')
+  return { ...announcement, withdrawnAt }
 }
 
 export function getReadShare(announcement: Pick<Announcement, 'readCount' | 'recipientCount'>): number {
