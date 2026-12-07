@@ -29,7 +29,7 @@ export default function Page() {
 |---|---|---|
 | `atoms/` | `button`, `badge`, `card`, `skeleton`, `input`, `textarea`, `select`, `label`, `switch`, `checkbox`, `popover` | avatar, tooltip |
 | `molecules/` | `theme-toggle`, `sidebar-nav-item`, `app-brand`, `empty-state`, `error-state`, `status-badge`, `filter-chips`, `search-input`, `form-field`, `form-actions-bar`, `password-input`, `confirm-dialog` | price-tag |
-| `organisms/` | `theme-preview`, `sidebar`, `topbar`, `image-dropzone`, `map-picker` (Leaflet, ADR-0007), `dialog`, `dropdown-menu`, `data-list` | sheet |
+| `organisms/` | `theme-preview`, `sidebar`, `topbar`, `image-dropzone`, `map-picker` (Leaflet, ADR-0007), `location-field` (mapa + latitud/longitud), `dialog`, `dropdown-menu`, `data-list` | sheet |
 | `templates/` | `dashboard-template` | marketing-template |
 | `lib/` | `utils` (`cn`), `theme`, `fonts` | — |
 | `hooks/` | `use-sidebar-collapsed`, `use-preview-state` (`?state=loading\|empty\|error`, solo desarrollo) | — |

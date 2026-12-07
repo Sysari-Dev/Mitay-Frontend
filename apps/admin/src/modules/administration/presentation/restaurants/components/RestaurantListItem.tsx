@@ -16,7 +16,7 @@ export function RestaurantListItem({ restaurant }: { restaurant: ManagedRestaura
         <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:contents">
           <div className="flex min-w-0 flex-col">
             <span className="truncate font-semibold">{restaurant.name}</span>
-            <span className="text-muted-foreground truncate text-sm">{restaurant.cityName}</span>
+            <span className="text-muted-foreground truncate text-sm">{restaurant.districtName}</span>
           </div>
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-sm">{restaurant.owner.fullName}</span>

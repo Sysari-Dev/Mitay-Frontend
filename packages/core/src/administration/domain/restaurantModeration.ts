@@ -19,9 +19,7 @@ export type RestaurantSuspension = {
 export type ManagedRestaurant = {
   id: string
   name: string
-  slug: string
-  citySlug: string
-  cityName: string
+  districtName: string
   address: string
   whatsapp: string
   registeredOn: DateKey

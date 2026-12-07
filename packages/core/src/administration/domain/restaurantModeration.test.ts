@@ -13,9 +13,7 @@ function restaurant(id: string, name: string, registeredOn: string, overrides: P
   return {
     id,
     name,
-    slug: id,
-    citySlug: 'abancay',
-    cityName: 'Abancay',
+    districtName: 'Abancay',
     address: 'Jr. Arequipa 120',
     whatsapp: '987654321',
     registeredOn,

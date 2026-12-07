@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ChartNoAxesCombined, CircleUserRound, House, MapPin, Send, Store, UsersRound } from 'lucide-react'
+import { ChartNoAxesCombined, CircleUserRound, House, MapPinned, Send, Store, UsersRound } from 'lucide-react'
 import { ThemeToggle } from '@mitay/ui/molecules/theme-toggle'
 import { type SidebarNavGroup } from '@mitay/ui/organisms/sidebar'
 import { DashboardTemplate } from '@mitay/ui/templates/dashboard-template'
@@ -14,7 +14,7 @@ const adminNavigation: SidebarNavGroup[] = [
     items: [
       { href: '/restaurants', label: 'Restaurantes', icon: <Store /> },
       { href: '/customers', label: 'Clientes', icon: <UsersRound /> },
-      { href: '/cities', label: 'Ciudades', icon: <MapPin /> },
+      { href: '/zones', label: 'Zonas', icon: <MapPinned /> },
     ],
   },
   {

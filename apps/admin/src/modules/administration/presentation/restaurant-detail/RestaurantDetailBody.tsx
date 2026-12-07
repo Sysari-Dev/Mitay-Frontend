@@ -37,7 +37,7 @@ export function RestaurantDetailBody({ initialRestaurant }: { initialRestaurant:
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{restaurant.name}</h1>
           <RestaurantStatusBadge status={getRestaurantAccountStatus(restaurant)} />
         </div>
-        <p className="text-muted-foreground">{restaurant.cityName}</p>
+        <p className="text-muted-foreground">{restaurant.districtName}</p>
       </header>
       <RestaurantInfoSection restaurant={restaurant} />
       <RestaurantOwnerSection owner={restaurant.owner} />

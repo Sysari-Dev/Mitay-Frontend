@@ -2,7 +2,9 @@
 
 | Estado | Apps | Módulo | Fase | Depende de |
 |---|---|---|---|---|
-| ⬜ Pendiente | web | marketing | 3 · Operación en vivo, administración y directorio | WEB-04, ADM-02 |
+| ⛔ Fuera del MVP | web | marketing | 3 · Operación en vivo, administración y directorio | WEB-04, ADM-02 |
+
+> **Fuera del MVP (2026-12-07):** la web del MVP es solo una landing que invita a descargar la app; no hay directorio público ni pedidos desde la web. Se retoma cuando se integre la web con la app. Por eso ADM-02 ya no maneja slugs de ciudad.
 
 ## Objetivo
 
