@@ -2,20 +2,20 @@
 
 import { useMemo, useState } from 'react'
 import {
-  countRestaurantsByStatus,
+  countAccountsByStatus,
   searchRestaurants,
+  type AccountStatusFilter,
   type ManagedRestaurant,
-  type RestaurantStatusFilter,
 } from '@mitay/core/administration'
 
 export function useRestaurantList(restaurants: ManagedRestaurant[]) {
   const [query, setQuery] = useState('')
-  const [statusFilter, setStatusFilter] = useState<RestaurantStatusFilter>('all')
+  const [statusFilter, setStatusFilter] = useState<AccountStatusFilter>('all')
   const visibleRestaurants = useMemo(
     () => searchRestaurants(restaurants, { query, status: statusFilter }),
     [restaurants, query, statusFilter],
   )
-  const counts = useMemo(() => countRestaurantsByStatus(restaurants), [restaurants])
+  const counts = useMemo(() => countAccountsByStatus(restaurants), [restaurants])
   const hasFilters = query.trim() !== '' || statusFilter !== 'all'
 
   function clearFilters() {

@@ -15,24 +15,26 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@mitay/ui/organisms/dialog'
-import { useSuspendRestaurantForm } from '@/modules/administration/presentation/restaurant-detail/hooks/useSuspendRestaurantForm'
+import { useSuspendAccountForm } from '@/modules/administration/presentation/shared/hooks/useSuspendAccountForm'
 
-const consequences = [
-  'Deja de aparecer en la app y en la web de MITAY',
-  'Los clientes no pueden iniciar pedidos',
-  'El propietario conserva el acceso al panel y ve el motivo',
-  'Puedes reactivarlo cuando quieras; no se borra nada',
-]
+export type SuspendAccountCopy = {
+  title: string
+  consequences: string[]
+  reasonHint: string
+  reasonPlaceholder: string
+  submitLabel: string
+  formLabel: string
+}
 
-type SuspendRestaurantDialogProps = {
-  restaurantName: string
+type SuspendAccountDialogProps = {
+  copy: SuspendAccountCopy
   open: boolean
   onOpenChange: (open: boolean) => void
   onSuspend: (reason: string) => void
 }
 
-export function SuspendRestaurantDialog({ restaurantName, open, onOpenChange, onSuspend }: SuspendRestaurantDialogProps) {
-  const { form, onSubmit } = useSuspendRestaurantForm((reason) => {
+export function SuspendAccountDialog({ copy, open, onOpenChange, onSuspend }: SuspendAccountDialogProps) {
+  const { form, onSubmit } = useSuspendAccountForm((reason) => {
     onSuspend(reason)
     onOpenChange(false)
   })
@@ -50,18 +52,18 @@ export function SuspendRestaurantDialog({ restaurantName, open, onOpenChange, on
     >
       <DialogContent hasCloseButton={!isSaving}>
         <DialogHeader>
-          <DialogTitle>¿Suspender {restaurantName}?</DialogTitle>
+          <DialogTitle>{copy.title}</DialogTitle>
           <DialogDescription>Mientras esté suspendido:</DialogDescription>
         </DialogHeader>
         <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
-          {consequences.map((item) => (
+          {copy.consequences.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <form noValidate onSubmit={onSubmit} aria-label="Suspender restaurante" className="flex flex-col gap-5">
+        <form noValidate onSubmit={onSubmit} aria-label={copy.formLabel} className="flex flex-col gap-5">
           <FormField
             label="Motivo"
-            hint="El propietario lo verá en su panel. Sé claro sobre qué debe corregir."
+            hint={copy.reasonHint}
             error={formState.errors.reason?.message}
             counter={`${reason.length}/${SUSPENSION_REASON_MAX_LENGTH}`}
           >
@@ -72,7 +74,7 @@ export function SuspendRestaurantDialog({ restaurantName, open, onOpenChange, on
                 rows={4}
                 maxLength={SUSPENSION_REASON_MAX_LENGTH}
                 disabled={isSaving}
-                placeholder="Ej.: Las fotos de la carta son de otro restaurante."
+                placeholder={copy.reasonPlaceholder}
               />
             )}
           </FormField>
@@ -84,7 +86,7 @@ export function SuspendRestaurantDialog({ restaurantName, open, onOpenChange, on
             </DialogClose>
             <Button type="submit" color="destructive" disabled={isSaving}>
               {isSaving && <LoaderCircle aria-hidden className="animate-spin" />}
-              {isSaving ? 'Suspendiendo…' : 'Suspender restaurante'}
+              {isSaving ? 'Suspendiendo…' : copy.submitLabel}
             </Button>
           </DialogFooter>
         </form>

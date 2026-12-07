@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
-import { getRestaurantAccountStatus, type ManagedRestaurant } from '@mitay/core/administration'
+import { getAccountStatus, type ManagedRestaurant } from '@mitay/core/administration'
 import { DataListRow } from '@mitay/ui/organisms/data-list'
-import { RestaurantStatusBadge } from '@/modules/administration/presentation/shared/components/RestaurantStatusBadge'
-import { formatAdminDate } from '@/modules/administration/presentation/shared/restaurantCopy'
+import { formatAdminDate } from '@/modules/administration/presentation/shared/adminCopy'
+import { AccountStatusBadge } from '@/modules/administration/presentation/shared/components/AccountStatusBadge'
 
 export const restaurantListColumns = ['Restaurante', 'Propietario', 'Estado', 'Registro', '']
 
@@ -23,7 +23,7 @@ export function RestaurantListItem({ restaurant }: { restaurant: ManagedRestaura
             <span className="text-muted-foreground truncate text-sm">{restaurant.owner.email}</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:contents">
-            <RestaurantStatusBadge status={getRestaurantAccountStatus(restaurant)} />
+            <AccountStatusBadge status={getAccountStatus(restaurant)} />
             <span className="text-muted-foreground text-sm tabular-nums">
               <span className="md:sr-only">Registrado el </span>
               {formatAdminDate(restaurant.registeredOn)}

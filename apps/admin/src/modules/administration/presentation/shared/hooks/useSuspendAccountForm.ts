@@ -2,14 +2,14 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { suspendRestaurantFormSchema, type SuspendRestaurantFormValues } from '@mitay/core/administration'
+import { suspendAccountFormSchema, type SuspendAccountFormValues } from '@mitay/core/administration'
 
 const SIMULATED_SAVE_DELAY_MS = 800
-const EMPTY_VALUES: SuspendRestaurantFormValues = { reason: '' }
+const EMPTY_VALUES: SuspendAccountFormValues = { reason: '' }
 
-export function useSuspendRestaurantForm(onSuspended: (reason: string) => void) {
-  const form = useForm<SuspendRestaurantFormValues>({
-    resolver: zodResolver(suspendRestaurantFormSchema),
+export function useSuspendAccountForm(onSuspended: (reason: string) => void) {
+  const form = useForm<SuspendAccountFormValues>({
+    resolver: zodResolver(suspendAccountFormSchema),
     defaultValues: EMPTY_VALUES,
     mode: 'onTouched',
   })

@@ -1,7 +1,7 @@
-import type { RestaurantAccountStatus } from '@mitay/core/administration'
+import type { AccountStatus } from '@mitay/core/administration'
 import { dateKeyToUtcDate, type DateKey } from '@mitay/core/shared-kernel'
 
-export const restaurantStatusLabels: Record<RestaurantAccountStatus, string> = {
+export const accountStatusLabels: Record<AccountStatus, string> = {
   active: 'Activo',
   suspended: 'Suspendido',
 }

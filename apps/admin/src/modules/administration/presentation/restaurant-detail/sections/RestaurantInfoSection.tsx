@@ -2,8 +2,8 @@ import { CalendarDays, MapPin, MessageCircle } from 'lucide-react'
 import type { ManagedRestaurant } from '@mitay/core/administration'
 import { formatPeruvianPhone, toWhatsAppUrl } from '@mitay/utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
-import { DetailRows, detailLinkClassName } from '@/modules/administration/presentation/restaurant-detail/components/DetailRows'
-import { formatAdminDate } from '@/modules/administration/presentation/shared/restaurantCopy'
+import { formatAdminDate } from '@/modules/administration/presentation/shared/adminCopy'
+import { DetailRows, detailLinkClassName } from '@/modules/administration/presentation/shared/components/DetailRows'
 
 export function RestaurantInfoSection({ restaurant }: { restaurant: ManagedRestaurant }) {
   const whatsAppUrl = toWhatsAppUrl(restaurant.whatsapp)

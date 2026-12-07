@@ -1,12 +1,12 @@
 'use client'
 
-import { getRestaurantAccountStatus, type ManagedRestaurant } from '@mitay/core/administration'
+import { getAccountStatus, type ManagedRestaurant } from '@mitay/core/administration'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
-import { useRestaurantModeration } from '@/modules/administration/presentation/restaurant-detail/hooks/useRestaurantModeration'
 import { RestaurantInfoSection } from '@/modules/administration/presentation/restaurant-detail/sections/RestaurantInfoSection'
 import { RestaurantOwnerSection } from '@/modules/administration/presentation/restaurant-detail/sections/RestaurantOwnerSection'
 import { RestaurantStatusSection } from '@/modules/administration/presentation/restaurant-detail/sections/RestaurantStatusSection'
-import { RestaurantStatusBadge } from '@/modules/administration/presentation/shared/components/RestaurantStatusBadge'
+import { AccountStatusBadge } from '@/modules/administration/presentation/shared/components/AccountStatusBadge'
+import { useAccountModeration } from '@/modules/administration/presentation/shared/hooks/useAccountModeration'
 
 const SKELETON_CARD_HEIGHTS = ['h-56', 'h-44', 'h-36']
 
@@ -28,14 +28,14 @@ export function RestaurantDetailSkeleton() {
 }
 
 export function RestaurantDetailBody({ initialRestaurant }: { initialRestaurant: ManagedRestaurant }) {
-  const moderation = useRestaurantModeration(initialRestaurant)
-  const { restaurant } = moderation
+  const moderation = useAccountModeration(initialRestaurant)
+  const restaurant = moderation.account
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{restaurant.name}</h1>
-          <RestaurantStatusBadge status={getRestaurantAccountStatus(restaurant)} />
+          <AccountStatusBadge status={getAccountStatus(restaurant)} />
         </div>
         <p className="text-muted-foreground">{restaurant.districtName}</p>
       </header>

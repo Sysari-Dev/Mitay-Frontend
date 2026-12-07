@@ -45,6 +45,8 @@ export default function Page() {
 | Error al cargar | `ErrorState` | Solo `title`; "Reintentar" recarga la página. |
 | Barra de guardar de un formulario | `FormActionsBar` | `isDirty`, `isSubmitting`, `cancelHref` u `onDiscard`. |
 
+En el admin, toda cuenta suspendible (restaurantes y clientes) usa las piezas de `administration/presentation/shared`: `AccountStatusBadge`, `AccountFilters`, `AccountStatusCard` (con su `SuspendAccountDialog`), `DetailRows` y `useAccountModeration`. Cada pantalla solo pasa sus textos.
+
 Componentes con vocabulario de negocio (DishCard, ScheduleEditor, LiveOrderToast) van en `presentation/<screen>/components` del módulo (o `presentation/shared` si los usan varias pantallas), nunca en `packages/ui`. Estructura completa en [ADR-0010](../adr/0010-presentation-by-screen.md).
 
 ## 3. Estilos

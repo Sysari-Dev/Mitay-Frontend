@@ -2,7 +2,7 @@ import { Mail, Phone, UserRound } from 'lucide-react'
 import type { RestaurantOwner } from '@mitay/core/administration'
 import { formatPeruvianPhone } from '@mitay/utils'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@mitay/ui/atoms/card'
-import { DetailRows, detailLinkClassName } from '@/modules/administration/presentation/restaurant-detail/components/DetailRows'
+import { DetailRows, detailLinkClassName } from '@/modules/administration/presentation/shared/components/DetailRows'
 
 export function RestaurantOwnerSection({ owner }: { owner: RestaurantOwner }) {
   const rows = [
