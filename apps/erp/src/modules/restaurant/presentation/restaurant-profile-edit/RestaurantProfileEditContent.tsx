@@ -1,11 +1,11 @@
 'use client'
 
 import { FormProvider } from 'react-hook-form'
+import { FormActionsBar } from '@mitay/ui/molecules/form-actions-bar'
 import { useRestaurantProfileForm } from '@/modules/restaurant/presentation/restaurant-profile-edit/hooks/useRestaurantProfileForm'
 import { BusinessInfoFieldsSection } from '@/modules/restaurant/presentation/restaurant-profile-edit/sections/BusinessInfoFieldsSection'
 import { LocationFieldsSection } from '@/modules/restaurant/presentation/restaurant-profile-edit/sections/LocationFieldsSection'
 import { OrderContactFieldsSection } from '@/modules/restaurant/presentation/restaurant-profile-edit/sections/OrderContactFieldsSection'
-import { FormActionsBar } from '@/shared/components/FormActionsBar'
 
 export function RestaurantProfileEditContent() {
   const { form, onSubmit } = useRestaurantProfileForm()

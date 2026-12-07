@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { LoaderCircle } from 'lucide-react'
+
 import { Button } from '@mitay/ui/atoms/button'
 
 type FormActionsBarProps = {
@@ -9,7 +10,7 @@ type FormActionsBarProps = {
   idleMessage?: string
 } & ({ cancelHref: string; onDiscard?: never } | { onDiscard: () => void; cancelHref?: never })
 
-export function FormActionsBar({
+function FormActionsBar({
   isDirty,
   isSubmitting,
   submitLabel = 'Guardar cambios',
@@ -46,3 +47,5 @@ export function FormActionsBar({
     </div>
   )
 }
+
+export { FormActionsBar, type FormActionsBarProps }

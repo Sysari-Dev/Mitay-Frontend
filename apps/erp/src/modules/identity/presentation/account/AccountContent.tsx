@@ -1,9 +1,9 @@
 'use client'
 
-import { CircleCheck, RotateCw, TriangleAlert } from 'lucide-react'
-import { Button } from '@mitay/ui/atoms/button'
+import { CircleCheck } from 'lucide-react'
 import { EmptyState } from '@mitay/ui/molecules/empty-state'
-import { usePreviewState } from '@/shared/hooks/usePreviewState'
+import { ErrorState } from '@mitay/ui/molecules/error-state'
+import { usePreviewState } from '@mitay/ui/hooks/use-preview-state'
 import { useAccount } from '@/modules/identity/presentation/account/hooks/useAccount'
 import { AccountDetailsSection } from '@/modules/identity/presentation/account/sections/AccountDetailsSection'
 import { DeleteAccountSection } from '@/modules/identity/presentation/account/sections/DeleteAccountSection'
@@ -29,20 +29,7 @@ export function AccountContent() {
   const { account, pendingAction, isDeleted, signOut, signOutEverywhere, deleteAccount } = useAccount()
   if (status === 'loading') return <AccountSkeleton />
   if (status === 'error') {
-    return (
-      <EmptyState
-        tone="destructive"
-        icon={<TriangleAlert />}
-        title="No pudimos cargar tu cuenta"
-        description="Revisa tu conexión a internet e inténtalo de nuevo."
-        action={
-          <Button variant="outline" color="neutral" onClick={() => window.location.reload()}>
-            <RotateCw aria-hidden />
-            Reintentar
-          </Button>
-        }
-      />
-    )
+    return <ErrorState title="No pudimos cargar tu cuenta" />
   }
   if (isDeleted) {
     return (

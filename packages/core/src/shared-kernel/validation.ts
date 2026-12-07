@@ -63,3 +63,13 @@ export const addressSchema = requiredTextSchema({
   min: 5,
   max: 255,
 })
+
+export const latitudeSchema = z
+  .number({ error: 'Ingresa la latitud' })
+  .min(-90, 'La latitud va de -90 a 90')
+  .max(90, 'La latitud va de -90 a 90')
+
+export const longitudeSchema = z
+  .number({ error: 'Ingresa la longitud' })
+  .min(-180, 'La longitud va de -180 a 180')
+  .max(180, 'La longitud va de -180 a 180')

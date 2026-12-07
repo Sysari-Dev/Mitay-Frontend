@@ -1,8 +1,7 @@
 'use client'
 
 import type { CampaignStatusFilter } from '@mitay/core/campaigns'
-import { Skeleton } from '@mitay/ui/atoms/skeleton'
-import { FilterChip } from '@/shared/components/FilterChip'
+import { FilterChipGroup, FilterChipGroupSkeleton } from '@mitay/ui/molecules/filter-chips'
 import type { CampaignsController } from '@/modules/campaigns/presentation/campaigns/hooks/useCampaigns'
 
 const filters: { value: CampaignStatusFilter; label: string }[] = [
@@ -14,29 +13,15 @@ const filters: { value: CampaignStatusFilter; label: string }[] = [
 
 export function CampaignFiltersSection({ campaigns }: { campaigns?: CampaignsController }) {
   if (!campaigns) {
-    return (
-      <div aria-hidden className="flex gap-2">
-        {filters.map((filter) => (
-          <Skeleton key={filter.value} className="h-9 w-24 rounded-full" />
-        ))}
-      </div>
-    )
+    return <FilterChipGroupSkeleton count={filters.length} />
   }
   return (
-    <div
-      role="group"
-      aria-label="Filtrar campañas por estado"
-      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0"
-    >
-      {filters.map((filter) => (
-        <FilterChip
-          key={filter.value}
-          label={filter.label}
-          count={campaigns.counts[filter.value]}
-          isActive={campaigns.statusFilter === filter.value}
-          onClick={() => campaigns.setStatusFilter(filter.value)}
-        />
-      ))}
-    </div>
+    <FilterChipGroup
+      label="Filtrar campañas por estado"
+      options={filters.map((filter) => ({ ...filter, count: campaigns.counts[filter.value] }))}
+      value={campaigns.statusFilter}
+      onValueChange={campaigns.setStatusFilter}
+      className="-mx-4 px-4 sm:mx-0 sm:flex-wrap sm:px-0"
+    />
   )
 }

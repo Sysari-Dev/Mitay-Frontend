@@ -2,7 +2,7 @@
 
 Fuente única del **estado del proyecto**. Al iniciar una sesión, leer este archivo y luego solo el spec de la tarea a trabajar.
 
-Progreso: **2 hechas**, **8 con UI lista**, **6 en esqueleto o en progreso**, **16 pendientes** y **3 fuera del MVP** de 35.
+Progreso: **2 hechas**, **9 con UI lista**, **7 en esqueleto o en progreso**, **14 pendientes** y **3 fuera del MVP** de 35.
 
 Leyenda: ✅ Hecho · 🔵 UI lista (maquetada con datos de ejemplo, falta conectar la API) · 🟡 Esqueleto / en progreso · ⬜ Pendiente · ⛔ Fuera del MVP (decisión registrada en su spec)
 
@@ -60,7 +60,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | [REST-04](REST-04-location-coverage/spec.md) | Ubicación y radio de reparto | erp | 🔵 UI lista | REST-01 |
 | [CAT-01](CAT-01-categories-dishes/spec.md) | Gestión de categorías y platos | erp | 🔵 UI lista | FND-03, FND-04 |
 | [CAT-02](CAT-02-dish-availability/spec.md) | Control de inventario rápido | erp | 🔵 UI lista | CAT-01 |
-| [ADM-02](ADM-02-cities/spec.md) | Gestión de ciudades operativas | admin | ⬜ Pendiente | FND-04, AUTH-03 |
+| [ADM-02](ADM-02-cities/spec.md) | Gestión de ciudades operativas | admin | 🔵 UI lista | FND-04, AUTH-03 |
 
 ## Fase 3 · Operación en vivo, administración y directorio
 
@@ -68,7 +68,7 @@ Este repo implementa la parte **web** del documento de requerimientos:
 |---|---|---|---|---|
 | [NOT-01](NOT-01-live-orders/spec.md) | Alertas de pedido en tiempo real | erp | ⛔ Fuera del MVP | — |
 | [NOT-02](NOT-02-admin-notices/spec.md) | Avisos administrativos | admin, erp | 🟡 Campana del ERP lista | FND-04, AUTH-03 |
-| [ADM-01](ADM-01-tenants-users/spec.md) | Restaurantes y clientes | admin | ⬜ Pendiente | FND-04, AUTH-03 |
+| [ADM-01](ADM-01-tenants-users/spec.md) | Restaurantes y clientes | admin | 🟡 Restaurantes listos (UI); falta Clientes | FND-04, AUTH-03 |
 | [ADM-03](ADM-03-plans-banners/spec.md) | Gestor de publicidad y planes | admin | ⛔ Fuera del MVP | ADM-01, ADM-02 |
 | [WEB-03](WEB-03-city-directory/spec.md) | Directorio SEO por ciudad | web | ⬜ Pendiente | WEB-04, ADM-02 |
 | [WEB-05](WEB-05-analytics/spec.md) | Medición y conversión | web, erp | ⬜ Pendiente | WEB-01, WEB-06 |
@@ -93,9 +93,12 @@ Este repo implementa la parte **web** del documento de requerimientos:
 | 2026-11-30 | Planes Free y Plus | Free: eventos limitados y 30 días de métricas. Plus: sin límites en eventos, paneles y analítica. Ver [ADM-03](ADM-03-plans-banners/spec.md) |
 | 2026-12-04 | Topbar del ERP solo con avisos, tema y usuario | El interruptor abierto/cerrado sale de la topbar; Cerrar sesión lleva a la web. Ver [REST-03](REST-03-availability/spec.md) |
 | 2026-12-04 | Admin del MVP: Restaurantes, Clientes, Ciudades, Avisos, Métricas y Mi cuenta | Planes y Publicidad (ADM-03) y Registro de actividad (ADM-05) salen del MVP; "Clientes" son solo los de la app. Ver [FND-04](FND-04-app-shell/spec.md) |
+| 2026-12-07 | Ciudades: se desactivan, no se eliminan; una nueva nace inactiva | Desactivar con restaurantes pide confirmación. Ver [ADM-02](ADM-02-cities/spec.md) |
+| 2026-12-07 | Piezas de listas en `@mitay/ui` | `StatusBadge`, `FilterChipGroup`, `SearchInput`, `DataList`, `ErrorState`, `FormActionsBar` y `usePreviewState` se comparten entre erp y admin. `@mitay/ui` suma `@types/node` (dev) por `process.env`. Ver [guía de UI](../docs/guides/ui.md) |
+| 2026-12-07 | El admin suspende restaurantes, no los edita ni elimina | Suspender exige motivo y oculta el local de la app y la web; el propietario conserva el panel. Ver [ADM-01](ADM-01-tenants-users/spec.md) |
 | 2026-11-30 | Sin datos personales del cliente fuera de WhatsApp | El ERP no muestra nombre, teléfono ni ubicación; el admin usa ID anónimo y distrito. Ver [ADM-04](ADM-04-conversions/spec.md) |
 
-**Siguiente tarea sugerida:** maquetar las pantallas del admin (Ciudades, Restaurantes, Clientes, Avisos, Métricas). La recuperación de contraseña espera el flujo del backend. El contrato del registro con backend ya está en AUTH-01.
+**Siguiente tarea sugerida:** maquetar las pantallas del admin que faltan (Clientes, Avisos, Métricas). La recuperación de contraseña espera el flujo del backend. El contrato del registro con backend ya está en AUTH-01.
 
 ## Decisiones pendientes con backend
 

@@ -4,13 +4,14 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { FormProvider, useWatch } from 'react-hook-form'
-import { CalendarX2, Copy, Info, RotateCw, SearchX, TriangleAlert } from 'lucide-react'
+import { CalendarX2, Copy, Info, SearchX } from 'lucide-react'
 import { getCampaignStatus } from '@mitay/core/campaigns'
 import type { DateKey } from '@mitay/core/shared-kernel'
 import { Button } from '@mitay/ui/atoms/button'
 import { EmptyState } from '@mitay/ui/molecules/empty-state'
-import { FormActionsBar } from '@/shared/components/FormActionsBar'
-import { usePreviewState } from '@/shared/hooks/usePreviewState'
+import { ErrorState } from '@mitay/ui/molecules/error-state'
+import { FormActionsBar } from '@mitay/ui/molecules/form-actions-bar'
+import { usePreviewState } from '@mitay/ui/hooks/use-preview-state'
 import { CampaignFormBody } from '@/modules/campaigns/presentation/campaign-form/CampaignFormBody'
 import { useCampaignForm } from '@/modules/campaigns/presentation/campaign-form/hooks/useCampaignForm'
 import { buildCampaignsFixture } from '@/modules/campaigns/presentation/shared/fixtures/campaignsFixture'
@@ -29,20 +30,7 @@ export function CampaignFormContent({ mode, today }: { mode: CampaignFormMode; t
   const startsOn = useWatch({ control: form.control, name: 'startsOn' })
   if (status === 'loading') return <CampaignFormBody />
   if (status === 'error') {
-    return (
-      <EmptyState
-        tone="destructive"
-        icon={<TriangleAlert />}
-        title="No pudimos cargar la campaña"
-        description="Revisa tu conexión a internet e inténtalo de nuevo."
-        action={
-          <Button variant="outline" color="neutral" onClick={() => window.location.reload()}>
-            <RotateCw aria-hidden />
-            Reintentar
-          </Button>
-        }
-      />
-    )
+    return <ErrorState title="No pudimos cargar la campaña" />
   }
   if (mode === 'edit' && !campaign) {
     return (

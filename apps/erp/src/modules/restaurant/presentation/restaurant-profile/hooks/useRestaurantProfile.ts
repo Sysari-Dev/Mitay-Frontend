@@ -1,6 +1,6 @@
 'use client'
 
-import { usePreviewState } from '@/shared/hooks/usePreviewState'
+import { usePreviewState } from '@mitay/ui/hooks/use-preview-state'
 import {
   restaurantProfileFixture,
   type RestaurantProfile,

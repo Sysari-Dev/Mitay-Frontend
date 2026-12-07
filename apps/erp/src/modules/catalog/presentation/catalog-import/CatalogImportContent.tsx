@@ -1,10 +1,8 @@
 'use client'
 
-import { RotateCw, TriangleAlert } from 'lucide-react'
-import { Button } from '@mitay/ui/atoms/button'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
-import { EmptyState } from '@mitay/ui/molecules/empty-state'
-import { usePreviewState } from '@/shared/hooks/usePreviewState'
+import { ErrorState } from '@mitay/ui/molecules/error-state'
+import { usePreviewState } from '@mitay/ui/hooks/use-preview-state'
 import { useMenuImport } from '@/modules/catalog/presentation/catalog-import/hooks/useMenuImport'
 import { MenuAnalyzingSection } from '@/modules/catalog/presentation/catalog-import/sections/MenuAnalyzingSection'
 import { MenuImportDoneSection } from '@/modules/catalog/presentation/catalog-import/sections/MenuImportDoneSection'
@@ -33,20 +31,7 @@ export function CatalogImportContent({ initialViewMode }: { initialViewMode: Vie
   const { step } = menuImport
   if (status === 'loading') return <CatalogImportSkeleton />
   if (status === 'error') {
-    return (
-      <EmptyState
-        tone="destructive"
-        icon={<TriangleAlert />}
-        title="No pudimos preparar la carga de tu carta"
-        description="Revisa tu conexión a internet e inténtalo de nuevo."
-        action={
-          <Button variant="outline" color="neutral" onClick={() => window.location.reload()}>
-            <RotateCw aria-hidden />
-            Reintentar
-          </Button>
-        }
-      />
-    )
+    return <ErrorState title="No pudimos preparar la carga de tu carta" />
   }
   if (step.name === 'analyzing') {
     return <MenuAnalyzingSection fileName={step.fileName} progress={step.progress} onCancel={menuImport.cancelAnalysis} />

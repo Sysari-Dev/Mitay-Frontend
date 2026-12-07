@@ -27,6 +27,7 @@
   "devDependencies": {
     "@mitay/config": "workspace:*",
     "@types/leaflet": "catalog:",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

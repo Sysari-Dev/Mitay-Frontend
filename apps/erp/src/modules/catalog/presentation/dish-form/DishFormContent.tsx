@@ -3,11 +3,12 @@
 import Link from 'next/link'
 import { useParams, useSearchParams } from 'next/navigation'
 import { FormProvider } from 'react-hook-form'
-import { RotateCw, SearchX, TriangleAlert } from 'lucide-react'
+import { SearchX } from 'lucide-react'
 import { Button } from '@mitay/ui/atoms/button'
 import { EmptyState } from '@mitay/ui/molecules/empty-state'
-import { FormActionsBar } from '@/shared/components/FormActionsBar'
-import { usePreviewState } from '@/shared/hooks/usePreviewState'
+import { ErrorState } from '@mitay/ui/molecules/error-state'
+import { FormActionsBar } from '@mitay/ui/molecules/form-actions-bar'
+import { usePreviewState } from '@mitay/ui/hooks/use-preview-state'
 import { DishFormBody } from '@/modules/catalog/presentation/dish-form/DishFormBody'
 import { useDishForm } from '@/modules/catalog/presentation/dish-form/hooks/useDishForm'
 import { dishesFixture } from '@/modules/catalog/presentation/shared/fixtures/catalogFixture'
@@ -22,20 +23,7 @@ export function DishFormContent({ mode }: { mode: DishFormMode }) {
   const { form, onSubmit } = useDishForm(dish, searchParams.get('category') ?? undefined)
   if (status === 'loading') return <DishFormBody isLoading />
   if (status === 'error') {
-    return (
-      <EmptyState
-        tone="destructive"
-        icon={<TriangleAlert />}
-        title="No pudimos cargar el plato"
-        description="Revisa tu conexión a internet e inténtalo de nuevo."
-        action={
-          <Button variant="outline" color="neutral" onClick={() => window.location.reload()}>
-            <RotateCw aria-hidden />
-            Reintentar
-          </Button>
-        }
-      />
-    )
+    return <ErrorState title="No pudimos cargar el plato" />
   }
   if (mode === 'edit' && !dish) {
     return (

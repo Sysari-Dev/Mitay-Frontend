@@ -11,7 +11,8 @@
     "./campaigns": "./src/campaigns/index.ts",
     "./identity": "./src/identity/index.ts",
     "./analytics": "./src/analytics/index.ts",
-    "./notifications": "./src/notifications/index.ts"
+    "./notifications": "./src/notifications/index.ts",
+    "./administration": "./src/administration/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

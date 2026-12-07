@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { BellOff, CheckCheck } from 'lucide-react'
 import type { Notice, NoticeFilter } from '@mitay/core/notifications'
 import { Button } from '@mitay/ui/atoms/button'
-import { FilterChip } from '@/shared/components/FilterChip'
+import { FilterChipGroup } from '@mitay/ui/molecules/filter-chips'
 import { NoticeItem } from '@/modules/notifications/presentation/notices-menu/components/NoticeItem'
 
 const NOTICE_FILTERS: { id: NoticeFilter; label: string }[] = [
@@ -40,17 +40,13 @@ export function NoticesPanel({ filter, counts, notices, onFilterChange, onRead, 
           Marcar todas como leídas
         </Button>
       </div>
-      <div role="group" aria-label="Filtrar avisos" className="flex gap-2 overflow-x-auto px-4 pb-3">
-        {NOTICE_FILTERS.map((option) => (
-          <FilterChip
-            key={option.id}
-            label={option.label}
-            count={counts[option.id]}
-            isActive={filter === option.id}
-            onClick={() => onFilterChange(option.id)}
-          />
-        ))}
-      </div>
+      <FilterChipGroup
+        label="Filtrar avisos"
+        options={NOTICE_FILTERS.map((option) => ({ value: option.id, label: option.label, count: counts[option.id] }))}
+        value={filter}
+        onValueChange={onFilterChange}
+        className="px-4 pb-3"
+      />
       <div className="border-border max-h-96 overflow-y-auto border-t p-2">
         {notices.length === 0 ? (
           <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">

@@ -1,12 +1,13 @@
 'use client'
 
-import { Search, Tags } from 'lucide-react'
+import { Tags } from 'lucide-react'
 import { countDishesInCategory, type DishAvailabilityFilter } from '@mitay/core/catalog'
 import { Button } from '@mitay/ui/atoms/button'
-import { Input } from '@mitay/ui/atoms/input'
 import { Select } from '@mitay/ui/atoms/select'
 import { Skeleton } from '@mitay/ui/atoms/skeleton'
-import { FilterChip } from '@/shared/components/FilterChip'
+import { cn } from '@mitay/ui/lib/utils'
+import { FilterChip, FilterChipGroupSkeleton, filterChipGroupClassName } from '@mitay/ui/molecules/filter-chips'
+import { SearchInput } from '@mitay/ui/molecules/search-input'
 import type { CatalogController } from '@/modules/catalog/presentation/catalog/hooks/useCatalog'
 import { ViewModeToggle } from '@/modules/catalog/presentation/shared/components/ViewModeToggle'
 import type { ViewMode } from '@/modules/catalog/presentation/shared/viewMode'
@@ -33,11 +34,7 @@ export function CatalogToolbarSection({
           <Skeleton className="h-11 sm:w-36" />
           <Skeleton className="h-11 sm:w-44" />
         </div>
-        <div className="flex gap-2">
-          {Array.from({ length: 5 }, (_, index) => (
-            <Skeleton key={index} className="h-9 w-24 rounded-full" />
-          ))}
-        </div>
+        <FilterChipGroupSkeleton count={5} />
       </div>
     )
   }
@@ -50,13 +47,11 @@ export function CatalogToolbarSection({
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="flex gap-3 sm:flex-1">
-          <Input
-            type="search"
+          <SearchInput
             aria-label="Buscar platos"
             placeholder="Buscar por nombre o descripción"
             value={catalog.filters.query}
-            onChange={(event) => catalog.setQuery(event.target.value)}
-            startAddon={<Search aria-hidden className="size-4" />}
+            onValueChange={catalog.setQuery}
             className="min-w-0 flex-1"
           />
           <ViewModeToggle value={viewMode} onChange={onViewModeChange} className="sm:hidden" />
@@ -79,7 +74,7 @@ export function CatalogToolbarSection({
       <div
         role="group"
         aria-label="Filtrar por categoría"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0"
+        className={cn(filterChipGroupClassName, '-mx-4 px-4 sm:mx-0 sm:flex-wrap sm:px-0')}
       >
         <FilterChip
           label="Todas"

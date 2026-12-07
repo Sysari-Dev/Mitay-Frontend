@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { distanceKm, type GeoPoint } from '../../shared-kernel/geo'
+import { latitudeSchema, longitudeSchema } from '../../shared-kernel/validation'
 
 export const DELIVERY_RADIUS_MIN_KM = 0.5
 export const DELIVERY_RADIUS_MAX_KM = 20
@@ -11,14 +12,8 @@ export function isWithinDeliveryRadius(origin: GeoPoint, radiusKm: number, desti
 }
 
 export const restaurantCoverageSchema = z.object({
-  latitude: z
-    .number({ error: 'Ingresa la latitud' })
-    .min(-90, 'La latitud va de -90 a 90')
-    .max(90, 'La latitud va de -90 a 90'),
-  longitude: z
-    .number({ error: 'Ingresa la longitud' })
-    .min(-180, 'La longitud va de -180 a 180')
-    .max(180, 'La longitud va de -180 a 180'),
+  latitude: latitudeSchema,
+  longitude: longitudeSchema,
   maxDeliveryRadiusKm: z
     .number()
     .min(DELIVERY_RADIUS_MIN_KM, `El radio mínimo es ${DELIVERY_RADIUS_MIN_KM} km`)

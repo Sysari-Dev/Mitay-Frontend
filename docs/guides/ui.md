@@ -28,10 +28,22 @@ export default function Page() {
 | Nivel | Existe hoy | Ejemplos futuros |
 |---|---|---|
 | `atoms/` | `button`, `badge`, `card`, `skeleton`, `input`, `textarea`, `select`, `label`, `switch`, `checkbox`, `popover` | avatar, tooltip |
-| `molecules/` | `theme-toggle`, `sidebar-nav-item`, `app-brand`, `empty-state`, `form-field`, `password-input`, `confirm-dialog` | search-bar, price-tag |
-| `organisms/` | `theme-preview`, `sidebar`, `topbar`, `image-dropzone`, `map-picker` (Leaflet, ADR-0007), `dialog`, `dropdown-menu` | data-table, sheet |
+| `molecules/` | `theme-toggle`, `sidebar-nav-item`, `app-brand`, `empty-state`, `error-state`, `status-badge`, `filter-chips`, `search-input`, `form-field`, `form-actions-bar`, `password-input`, `confirm-dialog` | price-tag |
+| `organisms/` | `theme-preview`, `sidebar`, `topbar`, `image-dropzone`, `map-picker` (Leaflet, ADR-0007), `dialog`, `dropdown-menu`, `data-list` | sheet |
 | `templates/` | `dashboard-template` | marketing-template |
 | `lib/` | `utils` (`cn`), `theme`, `fonts` | — |
+| `hooks/` | `use-sidebar-collapsed`, `use-preview-state` (`?state=loading\|empty\|error`, solo desarrollo) | — |
+
+### Piezas de listas y estados (usar siempre estas, no reescribirlas)
+
+| Necesidad | Pieza | Uso |
+|---|---|---|
+| Estado con punto de color (Activo, Programada, Suspendido) | `StatusBadge` | `tone`: `success`, `info`, `warning`, `destructive`, `neutral`. Cada módulo mapea su estado a un tono en un wrapper fino (`CampaignStatusBadge`). |
+| Filtros en chips con conteo | `FilterChipGroup` / `FilterChip` | Grupo controlado (`value`, `onValueChange`, `options` con `count`). `FilterChipGroupSkeleton` para la carga. |
+| Buscador | `SearchInput` | Lupa a la izquierda y botón para limpiar. Controlado con `value` / `onValueChange`. |
+| Tabla en escritorio y tarjetas en móvil | `DataList`, `DataListRow`, `DataListSkeleton` | Columnas con `gridClassName` (`md:grid-cols-[...]`); la fila usa `asChild` con un `Link`. Columna vacía `''` para el chevron. |
+| Error al cargar | `ErrorState` | Solo `title`; "Reintentar" recarga la página. |
+| Barra de guardar de un formulario | `FormActionsBar` | `isDirty`, `isSubmitting`, `cancelHref` u `onDiscard`. |
 
 Componentes con vocabulario de negocio (DishCard, ScheduleEditor, LiveOrderToast) van en `presentation/<screen>/components` del módulo (o `presentation/shared` si los usan varias pantallas), nunca en `packages/ui`. Estructura completa en [ADR-0010](../adr/0010-presentation-by-screen.md).
 
