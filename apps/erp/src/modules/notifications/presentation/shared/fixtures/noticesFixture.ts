@@ -14,6 +14,7 @@ export const noticesFixture: Notice[] = [
     title: 'Nuevo: sube tu carta en PDF',
     message: 'Ahora puedes cargar tu carta completa desde un PDF y revisarla antes de publicarla.',
     level: 'info',
+    linkUrl: 'https://mitay.sysari.net/ayuda/carta-pdf',
     createdAt: '2026-12-04T09:05:00.000Z',
     isRead: false,
   },

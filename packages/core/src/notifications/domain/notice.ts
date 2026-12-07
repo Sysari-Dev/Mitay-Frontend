@@ -7,6 +7,7 @@ export type Notice = {
   title: string
   message: string
   level: NoticeLevel
+  linkUrl?: string | null
   createdAt: string
   isRead: boolean
 }
